@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LTGS RWANDA PLC Trusted Digital and Government Technology Partner Offering Intelligent Digital Services in Rwanda." />
+  <meta name="keywords" content="LTGS RWANDA PLC, Rwanda, Technology, Government Services, Digital Solutions, LTGS Plc, IT Company in Rwanda" />
+  <meta name="author" content="LTGS RWANDA PLC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LTGS RWANDA PLC" />
+  <meta property="og:description" content="Trusted Digital and Government Technology Partner Offering Intelligent Digital Services in Rwanda." />
+  <meta property="og:url" content="https://lfsg.co.rw" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LTGS RWANDA PLC | Official Website" />
+  <meta name="twitter:description" content="Trusted Digital and Government Technology Partner in Rwanda." />
+  <title>LTGS RWANDA PLC | Official Website</title>
+  <link rel="icon" href="https://lfsg.co.rw/Picture2_prev_ui.png" type="image/png" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    :root {
+      --ltgs-primary:   #0D47A1;
+      --ltgs-secondary: #102341;
+      --ltgs-accent:    #FAC51C;
+      --ltgs-light:     #f5f7fb;
+      --ltgs-muted:     #8b9ebc;
+      --ltgs-dark:      #0a1320;
+      --ltgs-blue-mid:  #1565C0;
+      --rw-blue:  #00A1DE;
+      --rw-yellow:#FAD201;
+      --rw-green: #20603D;
+      --radius:    1rem;
+      --radius-lg: 1.5rem;
+      --shadow-sm: 0 2px 12px rgba(13,71,161,.07);
+      --shadow:    0 8px 32px rgba(13,71,161,.12);
+      --shadow-lg: 0 20px 60px rgba(13,71,161,.18);
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Sora', sans-serif;
+      color: #12223a;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    main { flex: 1; }
+    img { max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+ 
+    .flag-strip {
+      height: 4px; width: 100%;
+      background: linear-gradient(90deg,
+        var(--rw-blue) 0%, var(--rw-blue) 33.33%,
+        var(--rw-yellow) 33.33%, var(--rw-yellow) 66.66%,
+        var(--rw-green) 66.66%, var(--rw-green) 100%);
+    }
+
+
+    .site-header {
+      position: sticky; top: 0; z-index: 1050;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(13,71,161,.08), 0 4px 24px rgba(13,71,161,.05);
+    }
+    .site-header .navbar { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+    .navbar-brand img {
+      height: 34px;
+      width: auto;
+      transition: transform var(--transition);
+    }
+    .navbar-brand img:hover { transform: scale(1.03); }
+
+    .nav-link-ltgs {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #1a2d4a !important;
+      padding: .42rem .7rem !important;
+      border-radius: 8px;
+      transition: background var(--transition), color var(--transition);
+      letter-spacing: .01em;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      white-space: nowrap;
+    }
+    .nav-link-ltgs:hover,
+    .nav-link-ltgs:focus {
+      background: rgba(13,71,161,.07);
+      color: var(--ltgs-primary) !important;
+    }
+    .nav-link-ltgs .nav-icon {
+      color: var(--ltgs-primary);
+      font-size: .72rem;
+      width: 12px;
+      text-align: center;
+    }
+  
+    .nav-link-ltgs.dropdown-toggle::after { display: none !important; }
+
+    .dropdown-menu-ltgs {
+      border: none; border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: .4rem;
+      min-width: 250px;
+      animation: dropDown .22s ease-out;
+      transform-origin: top center;
+      margin-top: 4px !important;
+    }
+    @keyframes dropDown {
+      from { opacity:0; transform: translateY(-8px) scale(.97); }
+      to   { opacity:1; transform: translateY(0)  scale(1); }
+    }
+    .dropdown-item-ltgs {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .58rem .8rem; border-radius: 8px;
+      font-size: .83rem; font-weight: 500;
+      color: #1a2d4a;
+      transition: background var(--transition), color var(--transition);
+    }
+    .dropdown-item-ltgs:hover { background: rgba(13,71,161,.07); color: var(--ltgs-primary); }
+    .dropdown-item-ltgs .di-icon {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(13,71,161,.08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ltgs-primary); font-size: .72rem; flex-shrink: 0;
+    }
+
+ 
+    .btn-contact-hdr {
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .48rem 1.1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--ltgs-primary);
+      color: var(--ltgs-primary);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: all var(--transition);
+    }
+    .btn-contact-hdr:hover { background: var(--ltgs-primary); color: #fff; }
+
+    .nav-toggler {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1.5px solid rgba(13,71,161,.18);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ltgs-primary); font-size: 1rem;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .nav-toggler:hover { background: rgba(13,71,161,.07); }
+    .nav-toggler img { height: 26px; width: auto; margin-right: 6px; }
+
+
+    .offcanvas-ltgs { width: 310px !important; border-right: none !important; }
+    .offcanvas-ltgs .offcanvas-header {
+      background: linear-gradient(135deg, var(--ltgs-secondary) 0%, #1b3b5c 100%);
+      padding: 1rem 1.15rem;
+    }
+    .offcanvas-ltgs .offcanvas-title {
+      color: #fff; font-weight: 700;
+      font-size: .9rem;
+      display: flex; align-items: center;
+    }
+    .offcanvas-ltgs .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+
+    .mob-nav-item,
+    .mob-nav-item.accordion-button {
+      display: flex; align-items: center; gap: .7rem;
+      width: 100%;
+      padding: .85rem 1.15rem;
+      font-weight: 600; font-size: .85rem;
+      color: #1a2d4a;
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transition: background var(--transition), color var(--transition);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mob-nav-item:hover,
+    .mob-nav-item.accordion-button:hover {
+      background: rgba(13,71,161,.06);
+      color: var(--ltgs-primary);
+    }
+    .mob-nav-item.accordion-button:not(.collapsed) {
+      background: rgba(13,71,161,.08);
+      color: var(--ltgs-primary);
+    }
+    .mob-nav-item .mi-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(13,71,161,.08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ltgs-primary); font-size: .78rem; flex-shrink: 0;
+    }
+    .mob-nav-item.accordion-button::after {
+      display: none !important;
+    }
+    .mob-nav-item .mob-arrow {
+      margin-left: auto;
+      font-size: .75rem;
+      color: var(--ltgs-primary);
+      transition: transform .25s;
+    }
+    .mob-nav-item.accordion-button:not(.collapsed) .mob-arrow { transform: rotate(180deg); }
+
+    .mob-sub-item {
+      display: flex; align-items: center; gap: .55rem;
+      padding: .7rem 1.15rem .7rem 1.7rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: #334d6e;
+      background: #f8fafd;
+      border-bottom: 1px solid rgba(0,0,0,.04);
+      transition: background var(--transition), color var(--transition);
+    }
+    .mob-sub-item:hover { background: rgba(13,71,161,.08); color: var(--ltgs-primary); }
+    .mob-sub-item i { color: var(--ltgs-primary); font-size: .8rem; width: 16px; text-align: center; }
+
+    .canvas-footer { padding: 1rem 1.15rem; background: #f8fafd; border-top: 1px solid rgba(0,0,0,.06); }
+    .canvas-footer .btn {
+      font-family: 'Sora', sans-serif; font-weight: 600;
+      font-size: .82rem; border-radius: 10px;
+      padding: .55rem 1rem;
+    }
+
+
+    .hero-slider {
+      position: relative;
+      overflow: hidden;
+      background: #0a1320;
+      padding-bottom: 11rem; 
+    }
+    .hero-slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      will-change: opacity, transform;
+      animation: slowZoom 9s ease-in-out infinite alternate;
+    }
+    .hero-slide-bg.active { opacity: 1; z-index: 2; }
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.08); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,19,32,.90) 0%, rgba(13,71,161,.75) 55%, rgba(10,19,32,.88) 100%);
+      z-index: 3;
+    }
+    .hero-inner {
+      position: relative; z-index: 4;
+      max-width: 1320px; margin: 0 auto;
+      padding: 4.5rem 22px 2rem;
+      text-align: center;
+      color: #fff;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.22);
+      color: #fff; font-size: .68rem; font-weight: 700;
+      padding: .35rem .85rem; border-radius: 999px;
+      backdrop-filter: blur(6px); letter-spacing: .07em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero-badge i { color: var(--ltgs-accent); }
+    .hero-title {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800; line-height: 1.18;
+      letter-spacing: -.02em; margin-bottom: .85rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,.5);
+    }
+    .hero-title span { color: var(--ltgs-accent); }
+    .hero-subtitle {
+      color: rgba(255,255,255,.88);
+      font-size: clamp(.85rem, 1.3vw, .98rem);
+      font-weight: 400; line-height: 1.7;
+      max-width: 640px; margin: 0 auto 1.6rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,.4);
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .7rem; margin-bottom: 3.5rem;
+    }
+    .btn-hero-primary {
+      background: var(--ltgs-accent); color: #0a1320;
+      font-weight: 700; font-size: .84rem;
+      padding: .7rem 1.5rem; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: .45rem;
+      transition: all var(--transition);
+      box-shadow: 0 6px 22px rgba(250,197,28,.4);
+    }
+    .btn-hero-primary:hover { background: #f5ba00; transform: translateY(-2px); color: #0a1320; }
+    .btn-hero-outline {
+      background: rgba(255,255,255,.10); color: #fff;
+      font-weight: 600; font-size: .84rem;
+      padding: .7rem 1.5rem; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,.4);
+      display: inline-flex; align-items: center; gap: .45rem;
+      transition: all var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .btn-hero-outline:hover { border-color: #fff; background: rgba(255,255,255,.2); color: #fff; }
+
+    .hero-dots {
+      position: relative; z-index: 5;
+      display: flex; justify-content: center;
+      gap: .4rem; margin: 0 0 1rem;
+    }
+    .hero-dots button {
+      width: 34px; height: 4px; border-radius: 3px;
+      background: rgba(255,255,255,.28);
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .hero-dots button.active { background: var(--ltgs-accent); width: 48px; }
+
+ 
+    .hero-services-wrap {
+      position: relative; z-index: 6;
+      margin-top: -160px;
+      padding: 0 22px 3rem;
+      max-width: 1320px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem;
+      box-shadow: 0 20px 50px rgba(10,19,32,.14);
+      border: 1px solid rgba(13,71,161,.08);
+      height: 100%;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .hero-service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--ltgs-primary), var(--ltgs-blue-mid));
+    }
+    .hero-service-card:hover { transform: translateY(-6px); box-shadow: 0 30px 70px rgba(10,19,32,.20); }
+    .hero-service-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: .85rem;
+      background: rgba(13,71,161,.08); color: var(--ltgs-primary);
+    }
+    .hero-service-card h5 {
+      font-size: .92rem; font-weight: 700;
+      color: var(--ltgs-secondary);
+      margin-bottom: .5rem;
+      min-height: 2.4rem;
+    }
+    .hero-service-card p {
+      font-size: .8rem; color: var(--ltgs-muted);
+      line-height: 1.65; flex: 1;
+      margin-bottom: 1rem;
+      text-align: justify;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .hero-service-link {
+      font-size: .78rem; font-weight: 700;
+      color: var(--ltgs-primary);
+      display: inline-flex; align-items: center; gap: .35rem;
+      transition: all var(--transition);
+    }
+    .hero-service-link:hover { color: var(--ltgs-blue-mid); gap: .55rem; }
+
+
+    .discover-strip {
+      text-align: center;
+      padding: 0 22px 3.5rem;
+    }
+    .btn-discover {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.8rem;
+      background: #fff;
+      border: 1.5px solid var(--ltgs-primary);
+      color: var(--ltgs-primary);
+      font-size: .84rem;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px rgba(13,71,161,.08);
+    }
+    .btn-discover:hover {
+      background: var(--ltgs-primary);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(13,71,161,.25);
+    }
+
+
+    .section { padding: 4rem 0; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(13,71,161,.08);
+      color: var(--ltgs-primary);
+      font-size: .68rem; font-weight: 700;
+      padding: .28rem .8rem; border-radius: 999px;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 800; letter-spacing: -.02em;
+      color: var(--ltgs-secondary); line-height: 1.25;
+    }
+    .section-subtitle {
+      color: var(--ltgs-muted);
+      font-size: .88rem; line-height: 1.7;
+      max-width: 620px; margin: .65rem auto 0;
+    }
+
+    .dark-banner {
+      background: linear-gradient(90deg, var(--ltgs-dark) 0%, #1b263b 100%);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.75rem;
+      margin-bottom: 2.25rem;
+      position: relative; overflow: hidden;
+    }
+    .dark-banner::before {
+      content: ''; position: absolute;
+      right: -20px; top: -20px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(13,71,161,.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .dark-banner h2 {
+      color: #fff; font-size: 1.25rem; font-weight: 700;
+      margin: 0; letter-spacing: -.01em;
+      display: flex; align-items: center;
+    }
+    .dark-banner h2 i { color: var(--ltgs-accent); margin-right: .5rem; }
+    .dark-banner p { color: rgba(255,255,255,.6); font-size: .78rem; margin: .2rem 0 0; }
+
+
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.07);
+      overflow: hidden;
+      height: 100%;
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(13,71,161,.18);
+    }
+    .product-card-img {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #0d47a1, #1565c0);
+      flex-shrink: 0;
+    }
+    .product-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s cubic-bezier(.4,0,.2,1);
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.06); }
+    .product-card-img .pc-img-placeholder {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.6); font-size: 2.2rem;
+    }
+    .product-card-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .product-card-meta {
+      display: flex; align-items: center; gap: .65rem;
+      margin-bottom: .85rem;
+    }
+    .product-card-logo {
+      width: 42px; height: 42px;
+      border-radius: 9px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .product-card-meta .pcm-badge {
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: .22rem .6rem;
+      border-radius: 999px;
+      background: rgba(13,71,161,.08);
+      color: var(--ltgs-primary);
+    }
+    .product-card-body h5 {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--ltgs-secondary);
+      text-align: left;
+      line-height: 1.35;
+      margin-bottom: .6rem;
+    }
+    .product-card-body p {
+      font-size: .82rem;
+      color: #4a5d75;
+      line-height: 1.7;
+      text-align: justify;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .btn-read-more {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .78rem; font-weight: 700;
+      padding: .55rem 1.15rem; border-radius: 9px;
+      background: var(--ltgs-primary); color: #fff;
+      align-self: flex-start;
+      transition: all var(--transition);
+    }
+    .btn-read-more:hover { background: var(--ltgs-blue-mid); color: #fff; gap: .6rem; }
+    .btn-read-more i { font-size: .72rem; transition: transform var(--transition); }
+    .btn-read-more:hover i { transform: translateX(3px); }
+
+
+    .news-home-card {
+      background:#fff; border-radius:var(--radius);
+      border:1px solid rgba(0,0,0,.07);
+      height:100%; display:flex; flex-direction:column;
+      overflow:hidden; box-shadow:var(--shadow-sm);
+      transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .news-home-card:hover {
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-lg);
+      border-color:rgba(13,71,161,.18);
+    }
+    .news-home-thumb {
+      position:relative; height:180px; overflow:hidden;
+      background:linear-gradient(135deg,#0d47a1,#1565c0); flex-shrink:0;
+    }
+    .news-home-thumb img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .45s cubic-bezier(.4,0,.2,1);
+    }
+    .news-home-card:hover .news-home-thumb img { transform:scale(1.07); }
+    .news-home-thumb .nh-placeholder {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,.55); font-size:2.2rem;
+    }
+    .news-home-thumb .nh-cat {
+      position:absolute; top:12px; left:12px;
+      background:rgba(250,197,28,.95); color:#5a3d00;
+      font-size:.65rem; font-weight:800;
+      padding:.25rem .7rem; border-radius:20px;
+      text-transform:uppercase; letter-spacing:.05em;
+      backdrop-filter:blur(4px);
+    }
+    .news-home-thumb .nh-new {
+      position:absolute; top:12px; right:12px;
+      background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff;
+      font-size:.62rem; font-weight:800;
+      padding:.25rem .65rem; border-radius:20px;
+      text-transform:uppercase; letter-spacing:.06em;
+      box-shadow:0 4px 12px rgba(239,68,68,.4);
+    }
+    .news-home-body { padding:1.1rem 1.2rem 1.2rem; display:flex; flex-direction:column; flex:1; }
+    .news-home-body h5 {
+      font-size:.9rem; font-weight:700; color:var(--ltgs-secondary);
+      line-height:1.4; margin-bottom:.5rem;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+      overflow:hidden; min-height:2.5em;
+      text-align: left;
+    }
+    .news-home-card:hover .news-home-body h5 { color:var(--ltgs-primary); }
+    .news-home-meta {
+      display:flex; flex-wrap:wrap; gap:.75rem;
+      font-size:.68rem; color:var(--ltgs-muted); font-weight:600;
+      margin-bottom:.75rem;
+    }
+    .news-home-meta span { display:inline-flex; align-items:center; gap:.3rem; }
+    .news-home-meta i { color:var(--ltgs-primary); }
+    .news-home-excerpt {
+      font-size:.78rem; color:#4a5d75; line-height:1.65;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
+      overflow:hidden; margin-bottom:1rem; flex:1;
+      text-align: justify;
+    }
+    .news-home-btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      font-size:.78rem; font-weight:700;
+      padding:.5rem 1rem; border-radius:9px;
+      background:var(--ltgs-primary); color:#fff;
+      transition:all var(--transition);
+      align-self:flex-start; margin-top:auto; text-decoration:none;
+    }
+    .news-home-btn:hover { background:var(--ltgs-blue-mid); color:#fff; gap: .6rem; }
+    .news-home-empty {
+      text-align:center; padding:3rem 1.5rem;
+      background:var(--ltgs-light); border-radius:var(--radius);
+      border:1px dashed rgba(13,71,161,.18);
+    }
+    .news-home-empty i { font-size:2.2rem; color:var(--ltgs-muted); display:block; margin-bottom:.75rem; }
+
+
+    .update-card {
+      background: #fff; border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.07);
+      height: 100%; display: flex; flex-direction: column;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .update-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .update-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .update-card h5 { font-size: .88rem; font-weight: 700; color: var(--ltgs-secondary); margin-bottom: .45rem; text-align: left; }
+    .update-card-meta { font-size: .7rem; color: var(--ltgs-muted); margin-bottom: .75rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+    .update-card-meta span {
+      background: rgba(13,71,161,.06); color: var(--ltgs-primary);
+      padding: .12rem .5rem; border-radius: 5px; font-weight: 600;
+    }
+    .update-card p { font-size: .8rem; color: #4a5d75; line-height: 1.65; flex: 1; margin-bottom: .85rem; text-align: justify; }
+    .update-card-footer {
+      display: flex; gap: .5rem;
+      padding: .75rem 1.25rem;
+      background: #f8fafd; border-top: 1px solid rgba(0,0,0,.05);
+    }
+    .btn-update { font-size: .74rem; font-weight: 700; padding: .38rem .8rem; border-radius: 7px; display: inline-flex; align-items: center; gap: .35rem; transition: all var(--transition); }
+    .btn-update-primary { background: var(--ltgs-primary); color: #fff; border: none; }
+    .btn-update-primary:hover { background: var(--ltgs-blue-mid); color: #fff; }
+    .btn-update-outline { background: transparent; color: #198754; border: 1.5px solid #198754; }
+    .btn-update-outline:hover { background: #198754; color: #fff; }
+
+
+    .partner-box {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 8px;
+      padding: 1.75rem 1.4rem 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+    }
+    .partner-box:hover {
+      border-color: rgba(13,71,161,.25);
+      box-shadow: 0 10px 30px rgba(13,71,161,.08);
+      transform: translateY(-3px);
+    }
+    .partner-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 80px;
+      margin-bottom: .85rem;
+    }
+    .partner-logo-wrap img {
+      max-height: 70px;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform var(--transition);
+    }
+    .partner-box:hover .partner-logo-wrap img { transform: scale(1.05); }
+    .partner-flag-line {
+      display: flex;
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 0 auto 1.1rem;
+      width: 60%;
+    }
+    .partner-flag-line span { flex: 1; }
+    .partner-flag-line span:nth-child(1) { background: var(--rw-blue); }
+    .partner-flag-line span:nth-child(2) { background: var(--rw-yellow); }
+    .partner-flag-line span:nth-child(3) { background: var(--rw-green); }
+    .partner-box h5 {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--ltgs-secondary);
+      margin-bottom: .4rem;
+      letter-spacing: -.01em;
+      text-align: left;
+    }
+    .partner-box p {
+      font-size: .8rem;
+      color: var(--ltgs-muted);
+      line-height: 1.6;
+      margin-bottom: .85rem;
+      flex: 1;
+      text-align: justify;
+    }
+    .partner-visit {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--ltgs-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      transition: all var(--transition);
+      align-self: flex-start;
+    }
+    .partner-visit:hover { color: var(--ltgs-primary); gap: .55rem; }
+    .partner-visit i { font-size: .75rem; }
+
+
+    .cta-strip {
+      background: linear-gradient(135deg, var(--ltgs-primary) 0%, #1565c0 100%);
+      padding: 3rem 0; position: relative; overflow: hidden;
+    }
+    .cta-strip::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 10% 50%, rgba(250,197,28,.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .cta-strip h2 { color: #fff; font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; }
+    .cta-strip p { color: rgba(255,255,255,.78); font-size: .88rem; }
+    .btn-cta-white {
+      background: #fff; color: var(--ltgs-primary);
+      font-weight: 700; font-size: .84rem;
+      padding: .7rem 1.5rem; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: .45rem;
+      transition: all var(--transition);
+    }
+    .btn-cta-white:hover { background: #f0f4ff; transform: translateY(-2px); color: var(--ltgs-primary); }
+    .btn-cta-outline-white {
+      background: transparent; color: #fff;
+      font-weight: 600; font-size: .84rem;
+      padding: .7rem 1.5rem; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,.4);
+      display: inline-flex; align-items: center; gap: .45rem;
+      transition: all var(--transition);
+    }
+    .btn-cta-outline-white:hover { border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.1); color: #fff; }
+
+
+    .site-footer {
+      background: linear-gradient(145deg, #0b2a4a 0%, #102341 100%);
+      color: rgba(255,255,255,.75);
+      font-family: 'Sora', sans-serif;
+      position: relative; overflow: hidden;
+    }
+    .footer-main { padding: 3.5rem 0 2.25rem; position: relative; }
+    .footer-logo { height: 40px; filter: brightness(0) invert(1); margin-bottom: .85rem; }
+    .footer-brand-desc { font-size: .8rem; line-height: 1.7; color: rgba(255,255,255,.6); max-width: 300px; }
+    .footer-badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .footer-badge {
+      font-size: .68rem; font-weight: 700; letter-spacing: .03em;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.7);
+      padding: .28rem .7rem; border-radius: 999px;
+    }
+    .footer-heading {
+      font-size: .78rem; font-weight: 700; color: #fff;
+      text-transform: uppercase; letter-spacing: .07em;
+      margin-bottom: 1.1rem; padding-bottom: .55rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: relative;
+    }
+    .footer-heading::after {
+      content: ''; position: absolute; left: 0; bottom: -1px;
+      width: 34px; height: 2px;
+      background: linear-gradient(90deg, var(--rw-blue), var(--rw-yellow), var(--rw-green));
+    }
+    .footer-nav { list-style: none; padding: 0; margin: 0; }
+    .footer-nav li { margin-bottom: .55rem; }
+    .footer-nav a {
+      font-size: .8rem; color: rgba(255,255,255,.6);
+      display: inline-flex; align-items: center; gap: .4rem;
+      transition: all var(--transition);
+    }
+    .footer-nav a i { font-size: .6rem; color: var(--ltgs-primary); }
+    .footer-nav a:hover { color: #fff; transform: translateX(4px); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: .7rem;
+      font-size: .8rem; color: rgba(255,255,255,.6);
+      margin-bottom: .75rem;
+    }
+    .footer-contact-item .fci-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(13,71,161,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: #90b8ff; font-size: .75rem; flex-shrink: 0;
+    }
+    .social-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.75);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--ltgs-primary); color: #fff; border-color: var(--ltgs-primary); transform: translateY(-2px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 1.1rem 0;
+      background: rgba(0,0,0,.15);
+    }
+    .footer-bottom p { font-size: .75rem; color: rgba(255,255,255,.35); margin: 0; }
+    .back-top-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .75rem; font-weight: 600;
+      color: rgba(255,255,255,.4);
+      transition: color var(--transition);
+      background: none; border: none; cursor: pointer;
+    }
+    .back-top-btn:hover { color: #fff; }
+    .back-top-btn i { color: var(--ltgs-primary); }
+
+
+    .bg-ltgs-light { background: var(--ltgs-light); }
+    .bg-ltgs-grid {
+      background-color: #f5f7fb;
+      background-image:
+        linear-gradient(rgba(13,71,161,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,71,161,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+
+    @media (max-width: 1199.98px) {
+      .hero-services-wrap { margin-top: -140px; }
+    }
+    @media (max-width: 991.98px) {
+      .navbar-brand img { height: 30px; }
+      .hero-inner { padding-top: 3.5rem; padding-bottom: 1.5rem; }
+      .hero-slider { padding-bottom: 8rem; }
+      .hero-services-wrap { margin-top: -120px; }
+      .hero-actions { margin-bottom: 2rem; }
+    }
+    @media (max-width: 575.98px) {
+      body { font-size: 14px; }
+      .navbar-brand img { height: 26px; }
+      .site-header .navbar { padding-top: .35rem !important; padding-bottom: .35rem !important; }
+      .nav-toggler { width: 34px; height: 34px; font-size: .9rem; }
+      .hero-inner { padding-top: 2.5rem; }
+      .hero-slider { padding-bottom: 6rem; }
+      .hero-title { font-size: 1.45rem; }
+      .hero-subtitle { font-size: .82rem; }
+      .hero-actions { margin-bottom: 1.5rem; }
+      .btn-hero-primary, .btn-hero-outline { padding: .62rem 1.2rem; font-size: .78rem; }
+      .hero-services-wrap { margin-top: -90px; padding-bottom: 2rem; }
+      .hero-service-card { padding: 1.25rem 1.1rem; }
+      .section { padding: 2.75rem 0; }
+      .dark-banner { padding: 1.1rem 1.2rem; margin-bottom: 1.5rem; }
+      .dark-banner h2 { font-size: 1.05rem; }
+      .footer-main { padding: 2.25rem 0 1.75rem; }
+      .partner-box { padding: 1.4rem 1.15rem 1.25rem; }
+      .partner-box h5 { font-size: .88rem; }
+      .product-card-img { height: 155px; }
+      .news-home-thumb { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+<header class="site-header">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg p-0 py-2 align-items-center">
+      <a class="navbar-brand me-auto me-lg-4" href="https://www.lfsg.co.rw/">
+        <img src="https://lfsg.co.rw/images/image_27.png" alt="LTGS RWANDA PLC Logo" />
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-start" id="navDesktop">
+        <ul class="navbar-nav align-items-center gap-1 me-auto">
+
+          <li class="nav-item">
+            <a class="nav-link-ltgs" href="https://lfsg.co.rw/">
+              <i class="fa-solid fa-house nav-icon"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-about" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-circle-info nav-icon"></i>Our Company
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-about">
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/about-us"><span class="di-icon"><i class="fa-solid fa-info-circle"></i></span>About Us</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/management"><span class="di-icon"><i class="fa-solid fa-user-tie"></i></span>Our Leadership</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/facilities"><span class="di-icon"><i class="fa-solid fa-building-circle-check"></i></span>Our Facilities</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/about-us/projects.php"><span class="di-icon"><i class="fa-solid fa-diagram-project"></i></span>Our Projects</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/about-us/operations.php"><span class="di-icon"><i class="fa-solid fa-sitemap"></i></span>Our Operations</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/e-documents-board"><span class="di-icon"><i class="fa-solid fa-folder-open"></i></span>Documents Board</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-services" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-layer-group nav-icon"></i>Online Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-services">
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-correspondence/"><span class="di-icon"><i class="fa-solid fa-envelope-open-text"></i></span>e-Correspondence</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/"><span class="di-icon"><i class="fa-solid fa-laptop-code"></i></span>SDMS Dashbaord</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/customer_portal/"><span class="di-icon"><i class="fa-solid fa-user-gear"></i></span>Customer Portal</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-recruitment/index.php"><span class="di-icon"><i class="fa-solid fa-user-plus"></i></span>Recruitment Portal</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-identity/self-service_portal.php"><span class="di-icon"><i class="fa-solid fa-id-card"></i></span>Identity Data Portal</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-ict" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-microchip nav-icon"></i>ICT Department
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-ict">
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/about-us/projects.php"><span class="di-icon"><i class="fa-solid fa-diagram-project"></i></span>Projects & Systems</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/documentation/index.php"><span class="di-icon"><i class="fa-solid fa-book"></i></span>API Documentation</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://developer.lfsg.co.rw/"><span class="di-icon"><i class="fa-solid fa-code"></i></span>Developer Portal</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-products" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-box-open nav-icon"></i>Our Products
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-products">
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://www.smartbiz.rw/"><span class="di-icon"><i class="fa-solid fa-briefcase"></i></span>SmartBiz Suite</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://imariplus.lfsg.co.rw/"><span class="di-icon"><i class="fa-solid fa-coins"></i></span>ImariPlus System</a></li>
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/about-us/projects.php"><span class="di-icon"><i class="fa-solid fa-cubes"></i></span>Other Systems</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-updates" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-bullhorn nav-icon"></i>Our Updates
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-updates">
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/news/"><span class="di-icon"><i class="fa-regular fa-newspaper"></i></span>Our News</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://e-noticeboard.lfsg.co.rw/index.php"><span class="di-icon"><i class="fa-solid fa-clipboard-list"></i></span>Notices</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link-ltgs dropdown-toggle" href="#" id="dd-contact" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-headset nav-icon"></i>Contact Us
+            </a>
+            <ul class="dropdown-menu dropdown-menu-ltgs" aria-labelledby="dd-contact">
+              <li><a class="dropdown-item-ltgs" href="https://lfsg.co.rw/support"><span class="di-icon"><i class="fa-solid fa-life-ring"></i></span>Support Portal</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-correspondence/"><span class="di-icon"><i class="fa-solid fa-paper-plane"></i></span>Send Your Letter</a></li>
+              <li><a class="dropdown-item-ltgs" target="_blank" rel="noopener" href="https://lfsg.co.rw:2096/"><span class="di-icon"><i class="fa-solid fa-envelope"></i></span>Staff Webmail</a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 ms-3">
+          <a href="https://lfsg.co.rw/support" class="btn-contact-hdr">
+            <i class="fa-solid fa-envelope"></i>Webmail
+          </a>
+        </div>
+      </div>
+
+      <button class="nav-toggler d-lg-none" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </div>
+  <div class="flag-strip" aria-hidden="true"></div>
+</header>
+
+
+<div class="offcanvas offcanvas-start offcanvas-ltgs" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header">
+    <div class="offcanvas-title" id="mobileNavLabel">
+      <img src="https://lfsg.co.rw/images/image_27.png" alt="LTGS"
+           style="height:28px;filter:brightness(0) invert(1);margin-right:.5rem;">Menu
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body p-0" style="overflow-y:auto;">
+
+    <a href="https://lfsg.co.rw/" class="mob-nav-item">
+      <span class="mi-icon"><i class="fa-solid fa-house"></i></span>Home
+    </a>
+
+    <div class="accordion" id="mobAcc">
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobAbout">
+            <span class="mi-icon"><i class="fa-solid fa-circle-info"></i></span>Our Company
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobAbout" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a href="https://lfsg.co.rw/about-us" class="mob-sub-item"><i class="fa-solid fa-info-circle"></i>About Us</a>
+            <a href="https://lfsg.co.rw/management" class="mob-sub-item"><i class="fa-solid fa-user-tie"></i>Our Leadership</a>
+            <a href="https://lfsg.co.rw/facilities" class="mob-sub-item"><i class="fa-solid fa-building-circle-check"></i>Our Facilities</a>
+            <a href="https://lfsg.co.rw/about-us/projects.php" class="mob-sub-item"><i class="fa-solid fa-diagram-project"></i>Our Projects</a>
+            <a href="https://lfsg.co.rw/about-us/operations.php" class="mob-sub-item"><i class="fa-solid fa-sitemap"></i>Our Operations</a>
+            <a href="https://lfsg.co.rw/e-documents-board" class="mob-sub-item"><i class="fa-solid fa-folder-open"></i>Documents Board</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobServices">
+            <span class="mi-icon"><i class="fa-solid fa-layer-group"></i></span>Online Services
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobServices" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-correspondence/" class="mob-sub-item"><i class="fa-solid fa-envelope-open-text"></i>e-Correspondence</a>
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/" class="mob-sub-item"><i class="fa-solid fa-laptop-code"></i>SDMS Dashboard</a>
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/customer_portal/" class="mob-sub-item"><i class="fa-solid fa-user-gear"></i>Customer Portal</a>
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-recruitment/index.php" class="mob-sub-item"><i class="fa-solid fa-user-plus"></i>Recruitment Portal</a>
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-identity/self-service_portal.php" class="mob-sub-item"><i class="fa-solid fa-id-card"></i>Identity Data Portal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobIct">
+            <span class="mi-icon"><i class="fa-solid fa-microchip"></i></span>ICT Department
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobIct" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a href="https://lfsg.co.rw/about-us/projects.php" class="mob-sub-item"><i class="fa-solid fa-diagram-project"></i>Projects & Systems</a>
+            <a href="https://lfsg.co.rw/documentation/index.php" class="mob-sub-item"><i class="fa-solid fa-book"></i>API Documentation</a>
+            <a target="_blank" rel="noopener" href="https://developer.lfsg.co.rw/" class="mob-sub-item"><i class="fa-solid fa-code"></i>Developer Portal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobProducts">
+            <span class="mi-icon"><i class="fa-solid fa-box-open"></i></span>Our Products
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobProducts" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a target="_blank" rel="noopener" href="https://www.smartbiz.rw/" class="mob-sub-item"><i class="fa-solid fa-briefcase"></i>SmartBiz Suite</a>
+            <a target="_blank" rel="noopener" href="https://imariplus.lfsg.co.rw/" class="mob-sub-item"><i class="fa-solid fa-coins"></i>ImariPlus System</a>
+            <a href="https://lfsg.co.rw/about-us/projects.php" class="mob-sub-item"><i class="fa-solid fa-cubes"></i>Other Systems</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobUpdates">
+            <span class="mi-icon"><i class="fa-solid fa-bullhorn"></i></span>Our Updates
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobUpdates" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a href="https://lfsg.co.rw/news/" class="mob-sub-item"><i class="fa-regular fa-newspaper"></i>Our News</a>
+            <a target="_blank" rel="noopener" href="https://e-noticeboard.lfsg.co.rw/index.php" class="mob-sub-item"><i class="fa-solid fa-clipboard-list"></i>Notices</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0">
+        <h2 class="accordion-header">
+          <button class="mob-nav-item accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#mobContact">
+            <span class="mi-icon"><i class="fa-solid fa-envelope"></i></span>Contact Us
+            <i class="fa-solid fa-chevron-down mob-arrow"></i>
+          </button>
+        </h2>
+        <div id="mobContact" class="accordion-collapse collapse" data-bs-parent="#mobAcc">
+          <div class="accordion-body p-0">
+            <a href="https://lfsg.co.rw/support" class="mob-sub-item"><i class="fa-solid fa-life-ring"></i>Support Portal</a>
+            <a target="_blank" rel="noopener" href="https://management.lfsg.co.rw/e-correspondence/" class="mob-sub-item"><i class="fa-solid fa-paper-plane"></i>Send Your Letter</a>
+            <a target="_blank" rel="noopener" href="https://lfsg.co.rw:2096/" class="mob-sub-item"><i class="fa-solid fa-envelope"></i>Staff Webmail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas-footer">
+      <a href="https://smartbiz.lfsg.co.rw/" target="_blank" rel="noopener" class="btn btn-primary w-100">
+        <i class="fa-solid fa-briefcase me-2"></i>SmartBiz Suite
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<section class="hero-slider" id="home">
+  <div class="hero-slide-bg active" data-slide="0" style="background-image:url('https://lfsg.co.rw/images/20251021_164054.jpg');"></div>
+  <div class="hero-slide-bg"        data-slide="1" style="background-image:url('https://lfsg.co.rw/images/LTGS_One_Stop_Center_Stand.jpeg');"></div>
+  <div class="hero-slide-bg"        data-slide="2" style="background-image:url('https://rootbiz.lfsg.co.rw/annoucement_portal/news/media/20260911_145245_786e98_whatsapp-image-2026-09-11-at-4-39-04-pm-2.jpeg');"></div>
+  <div class="hero-slide-bg"        data-slide="3" style="background-image:url('https://lfsg.co.rw/images/NPIB-39182-hero-Retractible-Banner-Elite-001.jpeg');"></div>
+  <div class="hero-slide-bg"        data-slide="4" style="background-image:url('https://lfsg.co.rw/images/1747040621655-3.png');"></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge" data-aos="fade-up">
+      <i class="fa-solid fa-building"></i>LTGS RWANDA PLC
+    </div>
+    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="80">
+      Building Secure, Scalable<br>
+      <span>Digital Services</span> for Rwanda
+    </h1>
+    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="140">
+      We design and operate modern platforms payments, private sector services, agent networks and enterprise-grade systems reliable, scalable, and secure.
+    </p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-delay="200">
+      <a href="https://smartbiz.lfsg.co.rw/" class="btn-hero-primary" target="_blank" rel="noopener">
+        <i class="fa-solid fa-briefcase"></i>SmartBiz Suite
+      </a>
+      <a href="https://management.lfsg.co.rw/e-correspondence/" class="btn-hero-outline" target="_blank" rel="noopener">
+        <i class="fa-solid fa-envelope-open-text"></i>Send Letter
+      </a>
+    </div>
+    <div class="hero-dots" data-aos="fade-up" data-aos-delay="260">
+      <button class="active" data-go="0" aria-label="Slide 1"></button>
+      <button data-go="1" aria-label="Slide 2"></button>
+      <button data-go="2" aria-label="Slide 3"></button>
+      <button data-go="3" aria-label="Slide 4"></button>
+      <button data-go="4" aria-label="Slide 5"></button>
+    </div>
+  </div>
+</section>
+
+
+<div class="hero-services-wrap">
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+      <div class="hero-service-card">
+        <div class="hero-service-icon"><i class="fa-solid fa-landmark"></i></div>
+        <h5>Government Services</h5>
+        <p>Supporting digital transformation of government operations and citizen services through integrated digital platforms and smart governance systems.</p>
+        <a href="https://smartbiz.lfsg.co.rw" class="hero-service-link">
+          View More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="hero-service-card">
+        <div class="hero-service-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <h5>Financial Services</h5>
+        <p>Robust, innovative financial technology solutions tailored for transparency, accountability, and impact across finance institutions.</p>
+        <a href="https://smartbiz.lfsg.co.rw" class="hero-service-link">
+          View More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+      <div class="hero-service-card">
+        <div class="hero-service-icon"><i class="fa-solid fa-microchip"></i></div>
+        <h5>Technology Services</h5>
+        <p>Smart platforms, portals, system integration, and ICT consulting services focused on transformation and scalability.</p>
+        <a href="https://smartbiz.lfsg.co.rw" class="hero-service-link">
+          View More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="discover-strip" data-aos="fade-up">
+  <a href="https://lfsg.co.rw/about-us/operations.php" class="btn-discover">
+    <i class="fa-solid fa-compass"></i>Discover More
+  </a>
+</div>
+
+<main>
+
+
+  <section class="section" id="subsidiaries">
+    <div class="container">
+      <div class="dark-banner" data-aos="fade-up">
+        <h2><i class="fa-solid fa-building"></i>Our Subsidiary Companies</h2>
+        <p>Entities under the LTGS Rwanda Plc group working toward digital inclusion</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://lfsg.co.rw/images/ltgs_finance.jpg" alt="Luminary Finance Services" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <img src="https://lfsg.co.rw/images/LFS Group Ltd Official Logo (2).png" alt="LFS Logo" class="product-card-logo" />
+                <span class="pcm-badge">Finance</span>
+              </div>
+              <h5>LUMINARY FINANCE SERVICES GROUP LTD</h5>
+              <p>Provides microfinance, digital credit scoring, and financial empowerment platforms for underserved populations. It enhances financial inclusion by delivering accessible credit products and digital savings tools to individuals and small businesses across Rwanda.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=subsidiaries" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://lfsg.co.rw/images/NPIB-39182-hero-Retractible-Banner-Elite-001.jpeg" alt="LTGS Print House" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <img src="https://lfsg.co.rw/images/LTGS_PRINT_House_Official_Logo.png" alt="Print House Logo" class="product-card-logo" />
+                <span class="pcm-badge">Printing</span>
+              </div>
+              <h5>LTGS PRINT HOUSE LIMITED</h5>
+              <p>Specialized in high-quality government documentation, branding materials, secure printing, and publishing services. It supports institutions and enterprises with tamper-proof documents, identity cards, certificates and premium branding assets.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=subsidiaries" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section bg-ltgs-light" id="initiatives">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <div class="section-badge d-inline-flex"><i class="fa-solid fa-rocket me-1"></i>Our Programs</div>
+        <h2 class="section-title">Our Initiative Programs</h2>
+        <p class="section-subtitle">Strategic programs designed to accelerate Rwanda's digital and financial inclusion.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://rootbiz.lfsg.co.rw/annoucement_portal/news/media/20260911_145245_786e98_whatsapp-image-2026-09-11-at-4-39-04-pm-2.jpeg" alt="LTGS Academy">
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <span class="pcm-badge">Education</span>
+              </div>
+              <h5>LTGS Academy Utility</h5>
+              <p>Empowering skills development and digital literacy through structured ICT training and short course programs tailored for youth and professionals.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=programs" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://lfsg.co.rw/images/LTGS_One_Stop_Center_Stand.jpeg" alt="LTGS One Stop Center">
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <span class="pcm-badge">Services</span>
+              </div>
+              <h5>LTGS One Stop Center</h5>
+              <p>A centralized hub offering comprehensive digital services and support for businesses and citizens under one roof with fast turnaround times.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=programs" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://lfsg.co.rw/images/LTGS_Agents.jpeg" alt="LTGS Agents Network">
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <span class="pcm-badge">Network</span>
+              </div>
+              <h5>LTGS Agents Team Network</h5>
+              <p>Building a strong network of agents nationwide to facilitate access to digital services and solutions for rural and urban communities.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=programs" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240">
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://lfsg.co.rw/images/1747040621655-3.png" alt="Business Digitalization">
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-meta">
+                <span class="pcm-badge">Business</span>
+              </div>
+              <h5>LTGS Business Digitalization</h5>
+              <p>Supporting businesses to adopt digital tools and streamline operations for improved efficiency, productivity and sustainable growth.</p>
+              <a href="https://lfsg.co.rw/about-us/operations.php?tab=programs" class="btn-read-more">
+                Read More <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section class="section" id="latest-news" style="background:#fff;">
+    <div class="container">
+      <div class="dark-banner" data-aos="fade-up">
+        <h2><i class="fa-solid fa-newspaper"></i>Latest News &amp; Updates</h2>
+        <p>Fresh stories, project milestones and announcements from LTGS RWANDA PLC</p>
+      </div>
+
+      
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                      <div class="col" data-aos="fade-up" data-aos-delay="0">
+              <a class="news-home-card" href="https://lfsg.co.rw/news/read_news.php?News_Reference=LTGS%2FNWS-12092026_0003_00003&amp;News_Slug=smartbiz-support-portal-yamuritswe-ku-mugaragaro-uburyo-bushya-bwo-gufasha-abakoresha-smartbiz-suite" style="text-decoration:none;color:inherit;">
+                <div class="news-home-thumb">
+                                      <img src="https://rootbiz.lfsg.co.rw/annoucement_portal/news/media/20260912_154917_8888d4_screenshot-2026-09-12-174420.png"
+                         alt="SmartBiz Support Portal Yamuritswe ku Mugaragaro Uburyo Bushya bwo Gufasha Abakoresha SmartBiz Suite" loading="lazy">
+                                    <span class="nh-cat">Digital Transformation</span>
+                                  </div>
+
+                <div class="news-home-body">
+                  <h5>SmartBiz Support Portal Yamuritswe ku Mugaragaro Uburyo Bushya bwo Gufasha Abakoresha SmartBiz Suite</h5>
+                  <div class="news-home-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 12 Sep 2026</span>
+                    <span><i class="fa-solid fa-hashtag"></i> LTGS/NWS-12092026_0003_00…</span>
+                  </div>
+                  <p class="news-home-excerpt">LTGS RWANDA PLC imenyekanishije ku mugaragaro SmartBiz Support Portal, urubuga rwihariye rugamije gufasha abaturage, abakoresha Sm…</p>
+                  <span class="news-home-btn">Read News <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+            </div>
+                      <div class="col" data-aos="fade-up" data-aos-delay="60">
+              <a class="news-home-card" href="https://lfsg.co.rw/news/read_news.php?News_Reference=LTGS%2FNWS-11092026_0001_00001&amp;News_Slug=ltgs-academy-and-hanga-hubs-nyagatare-deliver-professional-financial-management-and-digital-finance-training-to-nvsdc" style="text-decoration:none;color:inherit;">
+                <div class="news-home-thumb">
+                                      <img src="https://rootbiz.lfsg.co.rw/annoucement_portal/news/media/20260911_145245_786e98_whatsapp-image-2026-09-11-at-4-39-04-pm-2.jpeg"
+                         alt="LTGS Academy and Hanga Hubs Nyagatare Deliver Professional Financial Management and Digital Finance Training to NVSDC" loading="lazy">
+                                    <span class="nh-cat">Training</span>
+                                  </div>
+
+                <div class="news-home-body">
+                  <h5>LTGS Academy and Hanga Hubs Nyagatare Deliver Professional Financial Management and Digital Finance Training to NVSDC</h5>
+                  <div class="news-home-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 02 Sep 2026</span>
+                    <span><i class="fa-solid fa-hashtag"></i> LTGS/NWS-11092026_0001_00…</span>
+                  </div>
+                  <p class="news-home-excerpt">LTGS Rwanda PLC, through its LTGS Academy Utility, in partnership with Hanga Hubs Nyagatare, conducted a comprehensive professiona…</p>
+                  <span class="news-home-btn">Read News <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+            </div>
+                      <div class="col" data-aos="fade-up" data-aos-delay="120">
+              <a class="news-home-card" href="https://lfsg.co.rw/news/read_news.php?News_Reference=LTGS%2FNWS-11092026_0002_00002&amp;News_Slug=ltgs-rwanda-plc-and-icthubs-limited-launch-imboniserve-creator-and-marketing-partner-recruitment-program" style="text-decoration:none;color:inherit;">
+                <div class="news-home-thumb">
+                                      <img src="https://rootbiz.lfsg.co.rw/annoucement_portal/news/media/20260911_152138_c2f118_screenshot-2026-09-11-172124.png"
+                         alt="LTGS Rwanda PLC and ICTHubs Limited Launch ImboniServe Creator and Marketing Partner Recruitment Program" loading="lazy">
+                                    <span class="nh-cat">Career Opportunities</span>
+                                  </div>
+
+                <div class="news-home-body">
+                  <h5>LTGS Rwanda PLC and ICTHubs Limited Launch ImboniServe Creator and Marketing Partner Recruitment Program</h5>
+                  <div class="news-home-meta">
+                    <span><i class="fa-regular fa-calendar"></i> 29 Jul 2026</span>
+                    <span><i class="fa-solid fa-hashtag"></i> LTGS/NWS-11092026_0002_00…</span>
+                  </div>
+                  <p class="news-home-excerpt">LTGS Rwanda PLC, in partnership with ICTHubs Limited, has launched the ImboniServe Creator &amp; Marketing Partner Program, inviting q…</p>
+                  <span class="news-home-btn">Read News <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+            </div>
+                  </div>
+
+        <div class="text-center mt-4" data-aos="fade-up">
+          <a href="https://lfsg.co.rw/news/"
+             class="btn btn-outline-primary px-4"
+             style="border-radius:10px;font-weight:600;font-size:.84rem;">
+            <i class="fa-solid fa-newspaper me-2"></i>View All News
+          </a>
+        </div>
+          </div>
+  </section>
+
+
+  <section class="section bg-ltgs-light" id="updates">
+    <div class="container">
+      <div class="dark-banner" data-aos="fade-up">
+        <h2><i class="fa-solid fa-clipboard-list"></i>Recent Notices</h2>
+        <p>Official announcements and publications from LTGS RWANDA PLC</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>Official Appointment and Promotion within the LTGS Agents Team Network</h5>
+              <div class="update-card-meta">
+                <span>LTGS/EMD/NTC0000132026</span>
+                <span>10 Aug 2026</span>
+              </div>
+              <p>LTGS RWANDA PLC officially announces the appointment and promotion of two officers within the LTGS Agents Team Network, effective 12 August 2026. 
+
+IMANIRAHARI Henriette has been appointed and promoted from Province Registrar Officer (PRO) Eastern Province to Agency Network Coordination & Communications Officer (ANCCO), responsible</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Executive Management Department              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FEMD%2FNTC0000132026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1786377438_LTGS_EMD_NTC0000132026.pdf"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>Recruitment Notice  for ImboniServe Creator &amp; Marketing Partner Program (PMP &amp; PCC)</h5>
+              <div class="update-card-meta">
+                <span>LTGS/EMD/NTC0000122026</span>
+                <span>09 Aug 2026</span>
+              </div>
+              <p>LTGS RWANDA PLC, in partnership with ICTHubs Limited, invites applications from qualified, passionate, creative, and results-oriented individuals to join the ImboniServe Creator & Marketing Partner Program as Professional Marketing Partners (PMP) and Professional Content Creators (PCC). 
+
+The program seeks individuals with skills and experience in</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Executive Management Department              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FEMD%2FNTC0000122026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1786272049_LTGS_RECRUITMENT_OFFICIAL_NOTICE_2026.pdf"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>Official Notice of General Training Intended for Agents of LTGS RWANDA PLC</h5>
+              <div class="update-card-meta">
+                <span>LTGS/ATN/NTC0000052026</span>
+                <span>05 Jun 2026</span>
+              </div>
+              <p>LTGS RWANDA PLC is pleased to inform all agents that a general training session has been organized to enhance their knowledge and skills in the use of the SmartBiz Suite System and related operational procedures.
+
+Training Date: 11 June 2026
+Training Time: 02:30 PM – 04:30 PM</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Agents Team Network              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FATN%2FNTC0000052026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1780646455_ITANGAZO_RY_AMAHUGURWA_AGENTS.png"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>OFFICIAL NOTICE ON NOTIFICATION OF APPLICATION CLOSURE  AND ONGOING ASSESSMENT FOR 43 VACANCIES</h5>
+              <div class="update-card-meta">
+                <span>LTGS/EMD/NTC0000112026</span>
+                <span>31 Mar 2026</span>
+              </div>
+              <p>Dear Candidates,
+We would like to inform you that all submitted applications have been successfully received and are currently under review. Each application is being carefully assessed to ensure completeness and that candidates meet all required qualifications necessary to be shortlisted for the written examination.
+Please note</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Executive Management Department              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FEMD%2FNTC0000112026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1774982072_LTGS_EMD_NTC0000112026_APPROVED.pdf"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>Revised Updates on Reassignments Registrar Officers in Districts and Provinces</h5>
+              <div class="update-card-meta">
+                <span>LTGS/EMD/NTC0000102026</span>
+                <span>18 Mar 2026</span>
+              </div>
+              <p>LTGS Rwanda PLC hereby informs the public and all stakeholders that the Registrar Officers of the company in various districts and provinces have been reassigned.
+
+Depending on the location of a stakeholder or agent, you can now identify the new registrar officer  assigned to your</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Executive Management Department              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FEMD%2FNTC0000102026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1774006950_LTGS_Staff_Reassignments_Report_2026.pdf"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+                <div class="col" data-aos="fade-up">
+          <div class="update-card">
+            <div class="update-card-body">
+              <h5>CALL FOR APPLICATIONS FOR POSITIONS AT LTGS RWANDA PLC AND AFFILIATED ENTITIES</h5>
+              <div class="update-card-meta">
+                <span>LTGS/HRD/NTC0000052026</span>
+                <span>18 Mar 2026</span>
+              </div>
+              <p>LTGS RWANDA PLC invites qualified and competent candidates to apply for various strategic and operational positions as part of the company ongoing restructuring and growth.
+
+All applications must be submitted exclusively through the official recruitment portal:
+
+https://management.lfsg.co.rw/e-recruitment/
+
+Applicants are requested to carefully review the Annexure I: List of</p>
+              <p style="font-size:.7rem;color:var(--ltgs-muted);margin-bottom:0;">
+                <strong>By:</strong> LTGS Human Resources Department              </p>
+            </div>
+            <div class="update-card-footer">
+              <a href="https://e-noticeboard.lfsg.co.rw/view.php?Notice_Reff_No=LTGS%2FHRD%2FNTC0000052026"
+                 target="_blank" rel="noopener" class="btn-update btn-update-primary">
+                <i class="fa-solid fa-eye"></i>Read More
+              </a>
+                            <a href="https://rootbiz.lfsg.co.rw/annoucement_portal/1773833925_LTGS_Call_Application_for_Job_Opportunities.pdf"
+                 target="_blank" rel="noopener" class="btn-update btn-update-outline">
+                <i class="fa-solid fa-download"></i>Download
+              </a>
+                          </div>
+          </div>
+        </div>
+              </div>
+
+      <div class="text-center mt-4" data-aos="fade-up">
+        <a href="https://e-noticeboard.lfsg.co.rw/index.php" target="_blank" rel="noopener"
+           class="btn btn-outline-primary px-4" style="border-radius:10px;font-weight:600;font-size:.84rem;">
+          <i class="fa-solid fa-external-link-alt me-2"></i>Visit Announcement Portal
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section bg-ltgs-grid" id="partners">
+    <div class="container">
+      <div class="dark-banner" data-aos="fade-up">
+        <h2><i class="fa-solid fa-handshake"></i>Partners &amp; Regulatories</h2>
+        <p>LTGS RWANDA PLC collaborates with strategic partners and regulatory bodies to deliver digital services across Rwanda.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/cropped-ICT-Chamber-Logo-1-1.png" alt="Rwanda ICT Chamber">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>Rwanda ICT Chamber</h5>
+            <p>Industry body for ICT companies in Rwanda, driving growth and innovation.</p>
+            <a href="https://ictchamber.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/images (2)_prev_ui.png" alt="AOS LTD">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>AOS Ltd</h5>
+            <p>ICT infrastructure, systems integration and cloud services provider in Rwanda.</p>
+            <a href="https://www.aos.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/LTGS Rwanda Ltd_Library_Image (5).png" alt="Irembo Ltd">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>Irembo Ltd</h5>
+            <p>Rwanda's leading e-government services platform enabling digital citizen services.</p>
+            <a href="https://irembo.gov.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/mtn-logo-yellow.png" alt="MTN Mobile Money Rwanda">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>MTN Mobile Money</h5>
+            <p>Mobile money services and digital financial inclusion across Rwanda.</p>
+            <a href="https://www.mtn.co.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/bnr_logo_new.0722ecbcb53abe4fb96a.png" alt="National Bank of Rwanda">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>National Bank of Rwanda</h5>
+            <p>The central bank of Rwanda, regulator of financial institutions and payments.</p>
+            <a href="https://www.bnr.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/logorura.png" alt="Rwanda Utilities Regulatory Authority">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>RURA</h5>
+            <p>Rwanda Utilities Regulatory Authority regulator of utilities and ICT services.</p>
+            <a href="https://www.rura.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/images.png" alt="Ministry of ICT & Innovation">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>MINICT</h5>
+            <p>Ministry of ICT and Innovation driving Rwanda's digital transformation agenda.</p>
+            <a href="https://www.minict.gov.rw/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240">
+          <div class="partner-box">
+            <div class="partner-logo-wrap">
+              <img src="https://lfsg.co.rw/gsma-logo.jpg" alt="GSMA">
+            </div>
+            <div class="partner-flag-line"><span></span><span></span><span></span></div>
+            <h5>GSMA</h5>
+            <p>Global System for Mobile Communications connecting mobile ecosystems worldwide.</p>
+            <a href="https://www.gsma.com/" target="_blank" rel="noopener" class="partner-visit">
+              Visit <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="cta-strip" data-aos="fade-up">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <h2>Ready to Digitize your Services?</h2>
+          <p class="mb-0">Connect with LTGS RWANDA PLC your Trusted Partner for Government and Enterprises.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a href="https://smartbiz.lfsg.co.rw/index.php" class="btn-cta-white" target="_blank" rel="noopener">
+            <i class="fa-solid fa-briefcase"></i>SmartBiz Suite
+          </a>
+          <a href="https://lfsg.co.rw/support" class="btn-cta-outline-white">
+            <i class="fa-solid fa-headset"></i>Get Support
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="flag-strip" aria-hidden="true"></div>
+  <div class="footer-main">
+    <div class="container">
+      <div class="row gy-5">
+
+        <div class="col-lg-4 col-md-12">
+          <img src="https://lfsg.co.rw/images/image_27.png" alt="LTGS Rwanda Plc" class="footer-logo" />
+          <p class="footer-brand-desc">
+            LTGS RWANDA PLC Drives Social Economic Development through Innovative eGovernance, Financial Technology, and Sustainable Digital Solutions.
+          </p>
+          <div class="footer-badges">
+            <span class="footer-badge">LTGS Holdings</span>
+            <span class="footer-badge">LTGS Digital</span>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-nav">
+            <li><a href="https://lfsg.co.rw/"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+            <li><a href="https://lfsg.co.rw/about-us"><i class="fa-solid fa-chevron-right"></i>About Us</a></li>
+            <li><a href="https://lfsg.co.rw/news/"><i class="fa-solid fa-chevron-right"></i>Our News</a></li>
+            <li><a href="https://e-noticeboard.lfsg.co.rw/index.php"><i class="fa-solid fa-chevron-right"></i>Our Notices</a></li>
+            <li><a href="https://lfsg.co.rw/support"><i class="fa-solid fa-chevron-right"></i>Support Ticket</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="footer-heading">Resources</h6>
+          <ul class="footer-nav">
+            <li><a href="https://lfsg.co.rw/e-documents-board"><i class="fa-solid fa-chevron-right"></i>Our Documents</a></li>
+            <li><a href="https://lfsg.co.rw/facilities/agents_directory.php"><i class="fa-solid fa-chevron-right"></i>Approved Agents</a></li>
+            <li><a href="https://lfsg.co.rw/documentation/index.php"><i class="fa-solid fa-chevron-right"></i>API Documentation</a></li>
+            <li><a href="https://management.lfsg.co.rw/e-recruitment/index.php"><i class="fa-solid fa-chevron-right"></i>E-Recruitment Portal</a></li>
+            <li><a href="https://management.lfsg.co.rw/e-identity/index.php"><i class="fa-solid fa-chevron-right"></i>Identity Data System</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <h6 class="footer-heading">Contact Us</h6>
+          <div class="footer-contact-item">
+            <span class="fci-icon"><i class="fa-solid fa-map-pin"></i></span>
+            <span>PG821+110, Nyagatare</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="fci-icon"><i class="fa-solid fa-phone"></i></span>
+            <span>(+250) 786 384 528</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="fci-icon"><i class="fa-solid fa-headset"></i></span>
+            <span>Toll Free Number: 5065</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="fci-icon"><i class="fa-solid fa-envelope"></i></span>
+            <span>supportdesk@lfsg.co.rw</span>
+          </div>
+
+          <div class="social-row">
+            <a href="https://web.facebook.com/LTGSRwanda.Plc" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/LTGS_Rwanda_Plc" target="_blank" rel="noopener" class="social-btn" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://whatsapp.com/channel/0029VbCcbPHE50UnJ9znDw3d" target="_blank" rel="noopener" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/ltgs_rwanda_plc/" target="_blank" rel="noopener" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@LTGS_Rwanda_Plc" target="_blank" rel="noopener" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.flickr.com/photos/ltgsrwandaltd/" target="_blank" rel="noopener" class="social-btn" title="Flickr"><i class="fab fa-flickr"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p>&copy; 2026 LTGS RWANDA PLC</p>
+      <button class="back-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-arrow-up"></i>Back to Top
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  AOS.init({ duration: 680, once: true, offset: 60 });
+
+
+  (function(){
+    const slides = document.querySelectorAll('.hero-slide-bg');
+    const dots   = document.querySelectorAll('.hero-dots button');
+    if (!slides.length) return;
+    let idx = 0;
+    let timer = null;
+
+    function show(i) {
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('active', k === i));
+      idx = i;
+    }
+    function next() { show((idx + 1) % slides.length); }
+    function start() { stop(); timer = setInterval(next, 3000); }
+    function stop()  { if (timer) { clearInterval(timer); timer = null; } }
+
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    start();
+  })();
+
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.navbar .dropdown').forEach(function (dd) {
+      dd.addEventListener('mouseenter', function () {
+        if (window.innerWidth >= 992) {
+          bootstrap.Dropdown.getOrCreateInstance(dd.querySelector('[data-bs-toggle="dropdown"]')).show();
+        }
+      });
+      dd.addEventListener('mouseleave', function () {
+        if (window.innerWidth >= 992) {
+          bootstrap.Dropdown.getOrCreateInstance(dd.querySelector('[data-bs-toggle="dropdown"]')).hide();
+        }
+      });
+    });
+
+
+    document.querySelectorAll('#mobileNav .mob-sub-item, #mobileNav .mob-nav-item:not(.accordion-button)').forEach(function(link){
+      link.addEventListener('click', function () {
+        const offcanvasEl = document.getElementById('mobileNav');
+        const inst = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        if (inst) inst.hide();
+      });
+    });
+  });
+
+
+  var vt = document.createElement('script');
+  vt.src = 'https://lfsg.co.rw//api/php/visitor-tracking.js';
+  vt.defer = true;
+  document.body.appendChild(vt);
+</script>
+
+</body>
+</html>
