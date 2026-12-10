@@ -11,12 +11,12 @@ export default function AdminLayout() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAuthenticated || !isAdmin) return undefined;
+    if (!isAuthenticated || !isAdmin || user?.role !== 'super_admin') return undefined;
     const loadNotifications = () => api.get('/admin/notifications').then((response) => setNotificationCount(Number(response.data.stats?.unread || 0))).catch(() => setNotificationCount(0));
     loadNotifications();
     const timer = window.setInterval(loadNotifications, 60000);
     return () => window.clearInterval(timer);
-  }, [isAuthenticated, isAdmin]);
+  }, [isAuthenticated, isAdmin, user?.role]);
 
   if (loading) {
     return (
@@ -31,11 +31,11 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F5F7FB]">
+    <div className="admin-layout flex min-h-screen bg-[#F5F7FB]">
       <Sidebar />
       <div className="flex-1 overflow-auto">
         <header className="sticky top-0 z-40 flex min-h-[76px] items-center justify-end border-b border-white/10 bg-[#082B78] px-4 shadow-lg sm:px-8">
-          <AccountMenu user={user} role="admin" notificationCount={notificationCount} onNotificationClick={() => navigate('/admin/notifications')} onLogout={logout} />
+          <AccountMenu user={user} role={user?.role} notificationCount={notificationCount} onNotificationClick={() => navigate('/admin/notifications')} onLogout={logout} />
         </header>
         <Outlet />
       </div>

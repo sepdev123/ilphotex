@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ilphotex.rw/sitemap.xml
+Disallow: /admin/
+Disallow: /portal
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /academy/portal/
+
+Sitemap: https://ilphotex.co.rw/sitemap.xml

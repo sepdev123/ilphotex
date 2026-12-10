@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import api from '../utils/api';
+import { isStaffRole } from '../config/staffRoles';
 
 const AuthContext = createContext(null);
 
@@ -18,8 +20,34 @@ export function AuthProvider({ children }) {
     userRef.current = user;
   }, [user]);
 
+  const logout = useCallback(() => {
+    setUser(null);
+    localStorage.removeItem('ilp_user');
+    localStorage.removeItem('ilp_token');
+    localStorage.removeItem('ilp_last_activity');
+    localStorage.removeItem('ilp_csrf');
+    setShowTimeoutWarning(false);
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    if (!localStorage.getItem('ilp_token')) return false;
+    try {
+      const { data } = await api.get('/auth/me');
+      setUser(data.user);
+      localStorage.setItem('ilp_user', JSON.stringify(data.user));
+      return true;
+    } catch (error) {
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        logout();
+        return false;
+      }
+      console.error('Unable to refresh the authenticated user profile:', error);
+      return false;
+    }
+  }, [logout]);
+
   // Check session validity
-  const checkSession = useCallback(() => {
+  const checkSession = useCallback(async () => {
     const storedUser = localStorage.getItem('ilp_user');
     const token = localStorage.getItem('ilp_token');
     const lastActivity = localStorage.getItem('ilp_last_activity');
@@ -28,12 +56,26 @@ export function AuthProvider({ children }) {
       // Check if session expired
       if (lastActivity && Date.now() - parseInt(lastActivity) > SESSION_TIMEOUT) {
         logout();
+        setLoading(false);
         return;
       }
-      setUser(JSON.parse(storedUser));
+      let cachedUser;
+      try {
+        cachedUser = JSON.parse(storedUser);
+      } catch {
+        logout();
+        setLoading(false);
+        return;
+      }
+      const refreshed = await refreshUser();
+      if (!refreshed && localStorage.getItem('ilp_token')) setUser(cachedUser);
+      setLoading(false);
+      return;
+    } else if (storedUser || token) {
+      logout();
     }
     setLoading(false);
-  }, []);
+  }, [logout, refreshUser]);
 
   // Update last activity timestamp
   const updateActivity = useCallback(() => {
@@ -43,13 +85,20 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    checkSession();
+    void checkSession();
 
     // Track user activity for session timeout
     const events = ['mousedown', 'keydown', 'scroll', 'touchstart'];
     const handleActivity = () => updateActivity();
+    const handleFocus = () => {
+      if (document.visibilityState === 'visible') {
+        refreshUser();
+      }
+    };
 
     events.forEach((event) => window.addEventListener(event, handleActivity));
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
 
     // Check session timeout every 30 seconds
     const interval = setInterval(() => {
@@ -67,9 +116,11 @@ export function AuthProvider({ children }) {
 
     return () => {
       events.forEach((event) => window.removeEventListener(event, handleActivity));
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
       clearInterval(interval);
     };
-  }, [checkSession, updateActivity]);
+  }, [checkSession, logout, refreshUser, updateActivity]);
 
   const login = (userData, token) => {
     setUser(userData);
@@ -79,15 +130,6 @@ export function AuthProvider({ children }) {
     // Store CSRF token for form protection
     const csrfToken = generateCSRFToken();
     localStorage.setItem('ilp_csrf', csrfToken);
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('ilp_user');
-    localStorage.removeItem('ilp_token');
-    localStorage.removeItem('ilp_last_activity');
-    localStorage.removeItem('ilp_csrf');
-    setShowTimeoutWarning(false);
   };
 
   const updateUser = (updates) => {
@@ -104,7 +146,7 @@ export function AuthProvider({ children }) {
   };
 
   const isAuthenticated = !!user;
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isStaffRole(user?.role);
 
   return (
     <AuthContext.Provider value={{ user, login, logout, updateUser, isAuthenticated, isAdmin, loading, extendSession }}>

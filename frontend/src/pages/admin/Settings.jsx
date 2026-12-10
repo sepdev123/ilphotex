@@ -28,7 +28,7 @@ export default function Settings() {
             </div>
             <div>
               <label className="block text-sm font-medium text-[#172033] mb-1.5">Phone</label>
-              <input {...register('phone')} defaultValue="+250 788 000 000" className="w-full rounded-lg border border-[#E2E8F0] px-4 py-3 text-[#172033] focus:ring-2 focus:ring-[#0879C9] focus:border-[#0879C9] outline-none transition-all" />
+              <input {...register('phone')} defaultValue="0795975339" className="w-full rounded-lg border border-[#E2E8F0] px-4 py-3 text-[#172033] focus:ring-2 focus:ring-[#0879C9] focus:border-[#0879C9] outline-none transition-all" />
             </div>
             <div>
               <label className="block text-sm font-medium text-[#172033] mb-1.5">Address</label>

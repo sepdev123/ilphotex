@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const translations = {
     en: {
-        home: 'Home', services: 'Services', ourMarket: 'Our Market', about: 'About', contact: 'Contact',
+        home: 'Home', services: 'Services', ourUpdate: 'Our Update', about: 'About', contact: 'Contact',
         signIn: 'Sign In', login: 'Login', register: 'Register', support: 'Support',
         backHome: 'Back to Home', resetPassword: 'Reset Password', forgotPassword: 'Forgot Password?',
         continueLogin: 'Continue with Login', needHelp: 'Need Help?', gotIt: 'Got It',
@@ -11,7 +11,7 @@ const translations = {
         english: 'English', kinyarwanda: 'Kinyarwanda', french: 'Francais',
     },
     rw: {
-        home: 'Ahabanza', services: 'Serivisi', ourMarket: 'Isoko Ryacu', about: 'Abo Turi Bo', contact: 'Twandikire',
+        home: 'Ahabanza', services: 'Serivisi', ourUpdate: 'Our Update', about: 'Abo Turi Bo', contact: 'Twandikire',
         signIn: 'Injira', login: 'Kwinjira', register: 'Iyandikishe', support: 'Ubufasha',
         backHome: 'Subira Ahabanza', resetPassword: 'Hindura Ijambobanga', forgotPassword: 'Wibagiwe Ijambobanga?',
         continueLogin: 'Komeza Kwinjira', needHelp: 'Ukeneye Ubufasha?', gotIt: 'Ndabyumvise',
@@ -20,7 +20,7 @@ const translations = {
         english: 'Icyongereza', kinyarwanda: 'Kinyarwanda', french: 'Igifaransa',
     },
     fr: {
-        home: 'Accueil', services: 'Services', ourMarket: 'Notre Marché', about: 'A propos', contact: 'Contact',
+        home: 'Accueil', services: 'Services', ourUpdate: 'Our Update', about: 'A propos', contact: 'Contact',
         signIn: 'Se connecter', login: 'Connexion', register: "S'inscrire", support: 'Assistance',
         backHome: "Retour a l'accueil", resetPassword: 'Reinitialiser le mot de passe', forgotPassword: 'Mot de passe oublie ?',
         continueLogin: 'Continuer la connexion', needHelp: "Besoin d'aide ?", gotIt: "J'ai compris",

@@ -1,18 +1,21 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import ClientTestimonials from './ClientTestimonials';
+import RecentDocuments from './RecentDocuments';
+import OurPartners from './OurPartners';
 
 export default function PublicLayout() {
-  const { pathname } = useLocation();
-  const isMarketPage = pathname === '/our-market';
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F7FB]">
-      {!isMarketPage && <Navbar />}
+      <Navbar />
       <main className="flex-1">
         <Outlet />
       </main>
-      {!isMarketPage && <Footer />}
+      <ClientTestimonials />
+      <RecentDocuments />
+      <OurPartners />
+      <Footer />
     </div>
   );
 }

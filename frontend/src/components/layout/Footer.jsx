@@ -89,7 +89,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
                 <HiPhone size={18} className="shrink-0" />
-                +250 788 000 000
+                <a href="tel:0795975339" className="hover:text-white">0795975339</a>
+              </li>
+              <li className="flex items-center gap-3 text-slate-300 text-sm">
+                <HiPhone size={18} className="shrink-0" />
+                <a href="tel:4407" className="hover:text-white">Call Center: 4407</a>
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
                 <HiEnvelope size={18} className="shrink-0" />

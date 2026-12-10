@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { HiEye } from 'react-icons/hi2';
 import StatusBadge from '../../components/ui/StatusBadge';
+import RecordViewer from '../../components/ui/RecordViewer';
 import api from '../../utils/api';
 
 export default function Quotations() {
   const [filter, setFilter] = useState('all');
   const [quotations, setQuotations] = useState([]);
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api.get('/quotations', { params: { status: filter } })
@@ -15,6 +19,16 @@ export default function Quotations() {
   const updateStatus = async (id, status) => {
     await api.patch(`/quotations/${id}/status`, { status });
     setQuotations((current) => current.map((quotation) => quotation.id === id ? { ...quotation, status } : quotation));
+  };
+
+  const viewQuotation = async (quotation) => {
+    setError('');
+    try {
+      const { data } = await api.get(`/quotations/${quotation.id}`);
+      setSelectedRecord({ record: data.quotation, title: 'Quotation record', type: 'quotation' });
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Unable to load quotation details.');
+    }
   };
 
   return (
@@ -32,6 +46,7 @@ export default function Quotations() {
           ))}
         </div>
       </div>
+      {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
       <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
         <div className="overflow-x-auto">
@@ -61,7 +76,7 @@ export default function Quotations() {
                   <td className="px-6 py-4 text-sm text-[#64748B]">{new Date(q.created_at).toLocaleDateString()}</td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
-                      <button className="text-xs font-medium text-[#0879C9] hover:underline">View</button>
+                      <button type="button" onClick={() => viewQuotation(q)} title="View quotation record" aria-label={`View quotation ${q.request_number || q.reference_code}`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6E1EF] text-[#1554A6] transition hover:bg-[#EAF5FF]"><HiEye size={18} /></button>
                       <button onClick={() => updateStatus(q.id, 'approved')} className="text-xs font-medium text-[#16A34A] hover:underline">Approve</button>
                       <button onClick={() => updateStatus(q.id, 'rejected')} className="text-xs font-medium text-[#DC2626] hover:underline">Reject</button>
                     </div>
@@ -72,6 +87,7 @@ export default function Quotations() {
           </table>
         </div>
       </div>
+      {selectedRecord && <RecordViewer {...selectedRecord} onClose={() => setSelectedRecord(null)} />}
     </div>
   );
 }

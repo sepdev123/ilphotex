@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { API_URL } from '../config/environment';
 
 // Rate limiting queue
 let requestQueue = [];
@@ -6,7 +7,7 @@ let isRefreshing = false;
 
 // Base API instance with security defaults
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001/api',
+  baseURL: API_URL,
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
@@ -55,7 +56,9 @@ api.interceptors.response.use(
     }
 
     // Handle unauthorized (401)
-    if (error.response?.status === 401) {
+    const requestPath = error.config?.url?.split('?')[0];
+    const isLoginRequest = requestPath === '/auth/login';
+    if (error.response?.status === 401 && !isLoginRequest) {
       localStorage.removeItem('ilp_user');
       localStorage.removeItem('ilp_token');
       localStorage.removeItem('ilp_last_activity');

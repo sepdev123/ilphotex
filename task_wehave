@@ -1,0 +1,33 @@
+I want to migrate this entire full-stack application so that it can be hosted on a standard Shared Hosting server (cPanel) that only supports static files (HTML/CSS/JS), PHP, and MySQL. 
+
+The application MUST keep the exact same UI design, Tailwind CSS styling, animations, user experience, and business logic without changing a single visual detail.
+
+Please execute this migration step-by-step following these strict requirements:
+
+### 1. Database Migration (PostgreSQL to MySQL)
+- Analyze the existing PostgreSQL schema, migrations, or Prisma/Sequelize/TypeORM models in the project.
+- Generate a complete, production-ready `database.sql` file compatible with **MySQL 8.0+ / MariaDB**.
+- Convert all PostgreSQL-specific data types (e.g., `SERIAL`, `UUID`, `JSONB`, `TIMESTAMP WITH TIME ZONE`, `BOOLEAN`) into their proper MySQL equivalents (`INT AUTO_INCREMENT`, `CHAR(36)`, `JSON`, `DATETIME`, `TINYINT(1)`).
+- Preserve all primary keys, foreign keys, indexes, and default values.
+
+### 2. Backend Migration (Node.js to PHP API)
+- Create a new folder named `/api` in the root directory.
+- Rewrite all existing Node.js/Express API routes, controllers, and middleware into clean, modular **PHP 8+** scripts inside the `/api` folder.
+- **Database Connection:** Create `/api/config/database.php` using **PHP PDO** with error handling enabled.
+- **Security (CRITICAL):** Every single database query MUST use **PDO Prepared Statements** (`prepare()` and `execute()`) to prevent SQL Injection. Never concatenate variables directly into SQL strings.
+- **Authentication & Sessions:** Replicate the existing authentication mechanism (e.g., JWT or PHP Sessions) securely, ensuring password hashing uses `password_hash()` and `password_verify()`.
+- **Routing & CORS:** Configure proper JSON headers (`Content-Type: application/json`), CORS headers, and HTTP status codes (`200`, `201`, `400`, `401`, `404`, `500`) matching the exact JSON response structure the React frontend currently expects.
+- Include an `.htaccess` file inside `/api` (if needed) to handle clean URL routing so the frontend API calls work seamlessly without `.php` extensions if applicable.
+
+### 3. Frontend Preparation & Build (React + Tailwind -> Static HTML/CSS/JS)
+- Do NOT rewrite the React UI from scratch; we will use the production build (`npm run build`).
+- Inspect all API calls in the React frontend (e.g., `axios` or `fetch` calls) and update the base API URL configuration so that in production it points cleanly to `/api` (relative path on the same domain).
+- Ensure React Router (if used) works properly on a standard Apache/cPanel server by creating a root `.htaccess` file that redirects all non-file/non-API requests to `index.html`.
+- Verify that `vite.config.js` or `package.json` is configured properly so running `npm run build` outputs clean, self-contained HTML, CSS, and JS files into the `dist/` (or `build/`) folder without broken asset paths.
+
+### 4. Final Deployment Structure
+Organize the output clearly and give me the exact step-by-step terminal commands to run `npm run build`, along with a checklist of which files/folders (`dist/*`, `/api`, `.htaccess`, and `database.sql`) to upload to my cPanel `public_html` directory.
+
+Start by scanning the current project structure, listing all existing API endpoints and database tables, and then begin generating the new files systematically.
+
+myql nkoresha xamp 

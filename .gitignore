@@ -1,0 +1,6 @@
+frontend/node_modules/
+frontend/dist/
+api/config/local.php
+api/config/.env
+uploads/*
+!uploads/.htaccess

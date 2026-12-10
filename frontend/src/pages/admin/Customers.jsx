@@ -1,16 +1,33 @@
-import { HiMagnifyingGlass, HiPlus } from 'react-icons/hi2';
+import { HiEye, HiMagnifyingGlass, HiPlus } from 'react-icons/hi2';
 import { useEffect, useState } from 'react';
 import api from '../../utils/api';
+import RecordViewer from '../../components/ui/RecordViewer';
 
 export default function Customers() {
   const [customers, setCustomers] = useState([]);
   const [search, setSearch] = useState('');
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api.get('/customers', { params: { search } })
       .then((response) => setCustomers(response.data.customers))
       .catch(() => setCustomers([]));
   }, [search]);
+
+  const viewCustomer = async (customer) => {
+    setError('');
+    try {
+      const { data } = await api.get(`/customers/${customer.id}`);
+      setSelectedRecord({
+        record: { ...data.customer, quotation_history: data.quotations || [] },
+        title: 'Customer record',
+        type: 'customer',
+      });
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Unable to load customer details.');
+    }
+  };
 
   return (
     <div className="p-6 lg:p-8">
@@ -29,6 +46,7 @@ export default function Customers() {
           </button>
         </div>
       </div>
+      {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
       <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
         <div className="overflow-x-auto">
@@ -56,7 +74,7 @@ export default function Customers() {
                   <td className="px-6 py-4 text-sm text-[#64748B]">{new Date(c.created_at).toLocaleDateString()}</td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
-                      <button className="text-xs font-medium text-[#0879C9] hover:underline">View</button>
+                      <button type="button" onClick={() => viewCustomer(c)} title="View customer record" aria-label={`View ${c.name}`} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6E1EF] text-[#1554A6] transition hover:bg-[#EAF5FF]"><HiEye size={18} /></button>
                       <button className="text-xs font-medium text-[#64748B] hover:underline">Edit</button>
                     </div>
                   </td>
@@ -66,6 +84,7 @@ export default function Customers() {
           </table>
         </div>
       </div>
+      {selectedRecord && <RecordViewer {...selectedRecord} onClose={() => setSelectedRecord(null)} />}
     </div>
   );
 }

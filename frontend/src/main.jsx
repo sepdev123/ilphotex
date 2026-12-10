@@ -13,7 +13,7 @@ createRoot(document.getElementById('root')).render(
 )
 
 // Register service worker for caching (production only)
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator && import.meta.env.MODE === 'production') {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')

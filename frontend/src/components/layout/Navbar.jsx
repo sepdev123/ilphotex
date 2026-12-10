@@ -6,11 +6,11 @@ import {
   HiXMark,
   HiChevronRight,
   HiHome,
-  HiSquares2X2,
+  HiWrenchScrewdriver,
+  HiAcademicCap,
   HiInformationCircle,
   HiChatBubbleLeft,
   HiEnvelope,
-  HiCalendarDays,
   HiNewspaper,
   HiLockClosed,
   HiPaperAirplane,
@@ -19,10 +19,11 @@ import {
 } from 'react-icons/hi2';
 import { serviceCategories } from '../../data/servicesData';
 import { useLanguage } from '../../context/LanguageContext';
+import ContactBar from './ContactBar';
 
 const navLinks = [
   { path: '/', label: 'home', icon: HiHome },
-  { path: '/our-market', label: 'ourMarket', icon: HiSquares2X2 },
+  { path: '/our-update', label: 'ourUpdate', icon: HiNewspaper },
   { path: '/about', label: 'about', icon: HiInformationCircle },
   { path: '/contact', label: 'contact', icon: HiChatBubbleLeft },
 ];
@@ -39,13 +40,14 @@ const IconBox = ({ icon: Icon, size = 18, active = false }) => (
 );
 
 function DesktopNav({ isActive }) {
-  const [openCategory, setOpenCategory] = useState(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const location = useLocation();
   const { t } = useLanguage();
 
   return (
-    <div className="hidden md:flex min-w-0 items-center gap-0 whitespace-nowrap">
+    <div className="hidden min-w-0 flex-1 items-center justify-end gap-2 whitespace-nowrap md:flex xl:gap-3">
       <Link
         to="/"
         className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${isActive('/')
@@ -57,61 +59,63 @@ function DesktopNav({ isActive }) {
         Home
       </Link>
 
-      {serviceCategories.map((category) => {
-        const CatIcon = category.icon;
-        const isOpen = openCategory === category.id;
-        const isCategoryActive = category.items.some((item) => isActive(item.path));
-        return (
-          <div
-            key={category.id}
-            className="relative"
-            onMouseEnter={() => setOpenCategory(category.id)}
-            onMouseLeave={() => setOpenCategory(null)}
-          >
-            <button
-              type="button"
-              onClick={() => setOpenCategory(isOpen ? null : category.id)}
-              className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${isCategoryActive
-                ? 'border-[#172033] bg-[#F1F5FB] text-[#1554A6]'
-                : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:text-[#173A9B] hover:bg-[#0879C9]/5'
-                }`}
-            >
-              <CatIcon size={18} className="text-[#173A9B]" />
-              {category.title}
-            </button>
-
-            {openCategory === category.id && (
-              <div className="absolute left-0 top-full mt-2 w-80 rounded-xl border border-[#E2E8F0] bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-40">
-                <div className="p-3">
-                  <div className="flex items-center gap-3 px-3 py-2 text-[#12004A] font-semibold">
-                    <span
-                      className={`h-8 w-8 rounded-lg ${category.color} grid place-items-center text-white`}
-                    >
-                      <CatIcon size={18} />
+      <div
+        className="relative"
+        onMouseEnter={() => setServicesOpen(true)}
+        onMouseLeave={() => setServicesOpen(false)}
+      >
+        <button
+          type="button"
+          onClick={() => setServicesOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setServicesOpen(false);
+          }}
+          aria-expanded={servicesOpen}
+          aria-haspopup="true"
+          className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${location.pathname.startsWith('/services') || servicesOpen
+            ? 'border-[#172033] bg-[#F1F5FB] text-[#1554A6]'
+            : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:text-[#173A9B] hover:bg-[#0879C9]/5'
+            }`}
+        >
+            <IconBox icon={HiWrenchScrewdriver} active={location.pathname.startsWith('/services') || servicesOpen} />
+            Our Services
+        </button>
+        {servicesOpen && (
+          <div className="absolute left-0 top-full z-40 w-[min(290px,calc(100vw-2rem))] pt-2">
+            <div className="rounded-2xl border border-[#E7ECF3] bg-white p-2 shadow-[0_18px_45px_rgba(15,35,70,.16)] ring-1 ring-black/[.03]">
+              {serviceCategories.map((category) => {
+                const CatIcon = category.icon;
+                return (
+                  <Link
+                    key={category.id}
+                    to={`/services/${category.slug}`}
+                    onClick={() => setServicesOpen(false)}
+                    className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-[#F4F7FB] focus-visible:bg-[#F4F7FB] focus-visible:outline-none"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E8F1FC] text-[#1554A6] transition-colors group-hover:bg-[#DCEBFC]">
+                      <CatIcon size={17} />
                     </span>
-                    {category.title}
-                  </div>
-                  <div className="mt-1 space-y-1">
-                    {category.items.map((item) => {
-                      const ItemIcon = item.icon;
-                      return (
-                        <Link
-                          key={item.path}
-                          to={item.path}
-                          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-[#172033] hover:bg-[#0879C9]/5 hover:text-[#173A9B] transition-colors"
-                        >
-                          <ItemIcon size={16} className="text-[#173A9B]" />
-                          {item.name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
+                    <span className="text-sm font-semibold text-[#263B59] transition-colors group-hover:text-[#1554A6]">
+                      {category.title}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        );
-      })}
+        )}
+      </div>
+
+      <Link
+        to="/academy"
+        className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${location.pathname.startsWith('/academy')
+          ? 'border-[#172033] bg-[#F1F5FB] text-[#1554A6]'
+          : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:bg-[#0879C9]/5 hover:text-[#173A9B]'
+          }`}
+      >
+        <IconBox icon={HiAcademicCap} active={location.pathname.startsWith('/academy')} />
+        Academy
+      </Link>
 
       {navLinks.slice(1).map((item) => {
         const Icon = item.icon;
@@ -121,11 +125,9 @@ function DesktopNav({ isActive }) {
               <button type="button" onClick={() => setAboutOpen((open) => !open)} aria-expanded={aboutOpen} className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${isActive(item.path) || aboutOpen ? 'border-[#172033] bg-[#F1F5FB] text-[#1554A6]' : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:bg-[#0879C9]/5 hover:text-[#173A9B]'}`}>
                 <IconBox icon={Icon} active={isActive(item.path) || aboutOpen} />
                 About Us
-                <HiChevronRight size={14} className={`transition-transform ${aboutOpen ? 'rotate-90' : ''}`} />
               </button>
               {aboutOpen && <div className="absolute left-0 top-full z-40 mt-2 w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-2xl ring-1 ring-black/5">
                 <Link to="/about" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiInformationCircle size={18} /></span><span><span className="block">About Us</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">Our story and values</span></span></Link>
-                <Link to="/events-news" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiNewspaper size={18} /></span><span><span className="block">Event & News</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">Updates from ILPHOTEX</span></span></Link>
               </div>}
             </div>
           );
@@ -147,9 +149,8 @@ function DesktopNav({ isActive }) {
                   : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:bg-[#0879C9]/5 hover:text-[#173A9B]'
                   }`}
               >
-                <IconBox icon={Icon} active={isActive(item.path) || contactOpen} />
-                Contact Us
-                <HiChevronRight size={14} className={`transition-transform ${contactOpen ? 'rotate-90' : ''}`} />
+                  <IconBox icon={Icon} active={isActive(item.path) || contactOpen} />
+                  Contact Us
               </button>
               {contactOpen && (
                 <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-2xl ring-1 ring-black/5">
@@ -184,6 +185,7 @@ function DesktopNav({ isActive }) {
           </Link>
         );
       })}
+
     </div>
   );
 }
@@ -214,7 +216,7 @@ function AuthButtons({ isAuthenticated, isAdmin, user, logout }) {
   }
   return (
     <div
-      className="relative hidden shrink-0 md:block"
+      className="relative hidden shrink-0 md:mr-4 md:block xl:mr-8"
       onMouseEnter={() => setLoginOpen(true)}
       onMouseLeave={() => setLoginOpen(false)}
     >
@@ -263,10 +265,11 @@ function MobileToggle({ mobileOpen, setMobileOpen }) {
 }
 
 function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }) {
-  const [openCategory, setOpenCategory] = useState(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const location = useLocation();
   const { t } = useLanguage();
   const close = () => setMobileOpen(false);
 
@@ -277,8 +280,8 @@ function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }
         if (item.path === '/about') {
           return (
             <div key={item.path}>
-              <button type="button" onClick={() => setAboutOpen((open) => !open)} aria-expanded={aboutOpen} className="flex w-full items-center justify-between py-2 text-sm font-medium text-[#172033]"><span className="flex items-center gap-3"><IconBox icon={Icon} size={16} active={isActive(item.path) || aboutOpen} />About Us</span><HiChevronRight size={16} className={`text-[#173A9B] transition-transform ${aboutOpen ? 'rotate-90' : ''}`} /></button>
-              {aboutOpen && <div className="mt-1 space-y-1 rounded-xl bg-[#F5F7FB] p-2 pl-4"><Link to="/about" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiInformationCircle className="text-[#1554A6]" size={17} />About Us</Link><Link to="/events-news" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiNewspaper className="text-[#1554A6]" size={17} />Event & News</Link></div>}
+              <button type="button" onClick={() => setAboutOpen((open) => !open)} aria-expanded={aboutOpen} className="flex w-full items-center py-2 text-sm font-medium text-[#172033]"><span className="flex items-center gap-3"><IconBox icon={Icon} size={16} active={isActive(item.path) || aboutOpen} />About Us</span></button>
+              {aboutOpen && <div className="mt-1 space-y-1 rounded-xl bg-[#F5F7FB] p-2 pl-4"><Link to="/about" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiInformationCircle className="text-[#1554A6]" size={17} />About Us</Link></div>}
             </div>
           );
         }
@@ -287,7 +290,6 @@ function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }
             <div key={item.path}>
               <button type="button" onClick={() => setContactOpen((open) => !open)} aria-expanded={contactOpen} className="flex w-full items-center justify-between py-2 text-sm font-medium text-[#172033]">
                 <span className="flex items-center gap-3"><IconBox icon={Icon} size={16} active={isActive(item.path) || contactOpen} />Contact Us</span>
-                <HiChevronRight size={16} className={`text-[#173A9B] transition-transform ${contactOpen ? 'rotate-90' : ''}`} />
               </button>
               {contactOpen && <div className="mt-1 space-y-1 rounded-xl bg-[#F5F7FB] p-2 pl-4">
                 <Link to="/portal" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiLifebuoy className="text-[#1554A6]" size={17} />Support Portal</Link>
@@ -305,24 +307,46 @@ function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }
         );
       })}
 
-      {serviceCategories.map((category) => {
-        const CatIcon = category.icon;
-        const isOpen = openCategory === category.id;
-        return (
-          <div key={category.id}>
-            <button type="button" onClick={() => setOpenCategory(isOpen ? null : category.id)} className="flex w-full items-center justify-between py-2 text-sm font-medium text-[#172033]">
-              <span className="flex items-center gap-3">
-                <span className={`grid h-6 w-6 place-items-center rounded ${category.color} text-white`}><CatIcon size={14} /></span>
-                {category.title}
-              </span>
-              <HiChevronRight size={16} className={`text-[#173A9B] transition-transform ${isOpen ? 'rotate-90' : ''}`} />
-            </button>
-            {isOpen && <div className="mt-1 space-y-1 pl-6">
-              {category.items.map((item) => <Link key={item.path} to={item.path} onClick={close} className="block py-2 text-sm text-[#64748B]">{item.name}</Link>)}
-            </div>}
+      <section>
+        <button
+          type="button"
+          onClick={() => setServicesOpen((open) => !open)}
+          aria-expanded={servicesOpen}
+          className="flex w-full items-center justify-between py-2 text-sm font-semibold text-[#172033]"
+        >
+          <span className="flex items-center gap-3"><IconBox icon={HiWrenchScrewdriver} size={16} active={servicesOpen || location.pathname.startsWith('/services')} />Our Services</span>
+        </button>
+        {servicesOpen && (
+          <div className="mt-1 space-y-3 rounded-xl bg-[#F5F7FB] p-3">
+            {serviceCategories.map((category) => {
+              const CatIcon = category.icon;
+              return (
+                <section key={category.id}>
+                  <Link
+                    to={`/services/${category.slug}`}
+                    onClick={close}
+                    className="flex items-center gap-2 rounded-lg py-2 font-bold text-[#12004A]"
+                  >
+                    <span className={`grid h-7 w-7 place-items-center rounded ${category.color} text-white`}><CatIcon size={14} /></span>
+                    {category.title}
+                  </Link>
+                </section>
+              );
+            })}
           </div>
-        );
-      })}
+        )}
+      </section>
+
+      <Link
+        to="/academy"
+        onClick={close}
+        className={`flex items-center gap-3 py-2 text-sm font-semibold ${
+          location.pathname.startsWith('/academy') ? 'text-[#1554A6]' : 'text-[#172033]'
+        }`}
+      >
+        <IconBox icon={HiAcademicCap} size={16} active={location.pathname.startsWith('/academy')} />
+        Academy
+      </Link>
 
       <div className="space-y-2 border-t border-[#E2E8F0] pt-3">
         {isAuthenticated ? (
@@ -351,45 +375,48 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
   const location = useLocation();
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-t border-[#172033] bg-white shadow-[0_1px_0_rgba(13,71,161,.08),0_4px_18px_rgba(13,71,161,.05)]">
-      <nav className="mx-auto flex h-[78px] max-w-[1480px] items-center gap-3 px-5 xl:gap-5 xl:px-7">
-        <Link to="/" className="flex items-center">
-          <img
-            src="/logo.jpg"
-            alt="ILPHOTEX LTD Logo"
-            className="h-14 w-auto max-w-[135px] object-contain"
-            onError={(e) => {
-              e.target.style.display = 'none';
-              const fallback = e.target.parentNode.querySelector('.logo-fallback');
-              if (fallback) fallback.style.display = 'flex';
-            }}
+    <>
+      <ContactBar />
+      <header className="sticky top-0 z-50 border-t border-[#172033] bg-white shadow-[0_1px_0_rgba(13,71,161,.08),0_4px_18px_rgba(13,71,161,.05)]">
+        <nav className="mx-auto flex h-[78px] max-w-[1480px] items-center gap-3 px-5 xl:gap-5 xl:px-7">
+          <Link to="/" className="flex items-center md:mr-4 xl:mr-8">
+            <img
+              src="/logo.jpg"
+              alt="ILPHOTEX LTD Logo"
+              className="h-[72px] w-auto max-w-[190px] object-contain"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                const fallback = e.target.parentNode.querySelector('.logo-fallback');
+                if (fallback) fallback.style.display = 'flex';
+              }}
+            />
+            <div className="logo-fallback h-[72px] w-[72px] rounded-xl bg-[#12004A] grid place-items-center hidden">
+              <span className="text-white font-bold text-xl">IL</span>
+            </div>
+          </Link>
+          <DesktopNav isActive={isActive} />
+          <AuthButtons
+            isAuthenticated={isAuthenticated}
+            isAdmin={isAdmin}
+            user={user}
+            logout={logout}
           />
-          <div className="logo-fallback w-14 h-14 rounded-xl bg-[#12004A] grid place-items-center hidden">
-            <span className="text-white font-bold text-xl">IL</span>
-          </div>
-        </Link>
-        <DesktopNav isActive={isActive} />
-        <AuthButtons
-          isAuthenticated={isAuthenticated}
-          isAdmin={isAdmin}
-          user={user}
-          logout={logout}
-        />
-        <MobileToggle mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      </nav>
-      <div className="h-1 w-full bg-[linear-gradient(90deg,#00A1DE_0%,#00A1DE_33.33%,#FAD201_33.33%,#FAD201_66.66%,#20603D_66.66%,#20603D_100%)]" />
-      {mobileOpen && (
-        <MobileNav
-          isActive={isActive}
-          isAuthenticated={isAuthenticated}
-          isAdmin={isAdmin}
-          logout={logout}
-          setMobileOpen={setMobileOpen}
-        />
-      )}
-    </header>
+          <MobileToggle mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+        </nav>
+        <div className="h-1 w-full bg-[linear-gradient(90deg,#00A1DE_0%,#00A1DE_33.33%,#FAD201_33.33%,#FAD201_66.66%,#20603D_66.66%,#20603D_100%)]" />
+        {mobileOpen && (
+          <MobileNav
+            isActive={isActive}
+            isAuthenticated={isAuthenticated}
+            isAdmin={isAdmin}
+            logout={logout}
+            setMobileOpen={setMobileOpen}
+          />
+        )}
+      </header>
+    </>
   );
 }

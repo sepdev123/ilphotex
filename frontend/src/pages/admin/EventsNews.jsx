@@ -22,7 +22,7 @@ export default function EventsNews() {
         const payload = new FormData();
         Object.entries(form).forEach(([key, value]) => payload.append(key === 'date' ? 'published_at' : key === 'reference' ? 'reference_code' : key, value));
         if (primary) payload.append('primary_photo', primary);
-        secondary.forEach((file) => payload.append('secondary_photos', file));
+        secondary.forEach((file) => payload.append(import.meta.env.PROD ? 'secondary_photos[]' : 'secondary_photos', file));
         if (video) payload.append('video', video);
         try { await api.post('/news-events', payload, { headers: { 'Content-Type': 'multipart/form-data' } }); setForm(initialForm); setPrimary(null); setSecondary([]); setVideo(null); setMessage('Publication added and placed at the top of the public Events & News page.'); await load(); } catch (submissionError) { setError(submissionError.response?.data?.message || 'Unable to publish this item.'); } finally { setLoading(false); }
     };

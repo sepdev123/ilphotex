@@ -122,7 +122,7 @@ export default function Quote() {
       await api.post('/quotations', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
     } catch (error) {
       setError('root.server', {
-        message: error.response?.data?.message || 'The server is unavailable. Please start the backend and try again.',
+        message: error.response?.data?.message || 'The server is unavailable. Please start the PHP API and try again.',
       });
     }
   };

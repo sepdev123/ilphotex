@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { validationRules, canSubmit } from '../../utils/validation';
 import api from '../../utils/api';
 import AuthHeader from '../../components/layout/AuthHeader';
+import { getStaffRoleHome, isStaffRole } from '../../config/staffRoles';
 
 export default function Login() {
     const { login } = useAuth();
@@ -42,7 +43,10 @@ export default function Login() {
             setServerError('');
             const response = await api.post('/auth/login/verify-otp', { challengeId, code: otp });
             login(response.data.user, response.data.token);
-            navigate(location.state?.returnTo || (response.data.user.role === 'admin' ? '/admin' : '/portal'));
+            const redirectPath = isStaffRole(response.data.user.role)
+                ? getStaffRoleHome(response.data.user.role)
+                : '/portal';
+            navigate(location.state?.returnTo || redirectPath);
         } catch (error) {
             setServerError(error.response?.data?.message || 'Invalid or expired verification code.');
         }

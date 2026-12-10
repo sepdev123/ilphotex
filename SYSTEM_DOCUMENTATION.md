@@ -33,11 +33,12 @@ ILPHOTEX LTD is a full-stack management system for handling customer quotations 
 - **Routing:** React Router 7
 - **Forms:** React Hook Form
 
-### Backend (Node.js + Express)
-- **Runtime:** Node.js with ES Modules
-- **Framework:** Express 5
-- **Database:** MySQL 8
-- **Authentication:** JWT + Bcrypt
+### Backend (PHP)
+- **Runtime:** PHP 8+
+- **Database access:** PDO with MySQL 8 / MariaDB
+- **Authentication:** JWT + Bcrypt-compatible password hashes
+
+The Node.js/Express API has been removed. Node.js is used only for the React/Vite frontend development and build tools; PHP serves the application API.
 
 ---
 
@@ -325,7 +326,7 @@ JWT_EXPIRES_IN=24h
 
 For support, contact:
 - Email: info@ilphotex.rw
-- Phone: +250 788 000 000
+- Phone: 0795975339
 
 ---
 

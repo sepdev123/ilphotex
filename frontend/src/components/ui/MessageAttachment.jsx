@@ -1,6 +1,8 @@
 import { HiArrowDownTray, HiDocumentText } from 'react-icons/hi2';
 
-const apiRoot = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001/api').replace(/\/api\/?$/, '');
+import { API_ROOT } from '../../config/environment';
+
+const apiRoot = API_ROOT;
 const mediaUrl = (value) => value ? (value.startsWith('http') ? value : `${apiRoot}${value}`) : '';
 
 export default function MessageAttachment({ path, name, type, outgoing = false }) {

@@ -1,69 +1,74 @@
-import { Link } from 'react-router-dom';
-import { HiArrowLongRight } from 'react-icons/hi2';
-import { serviceCategories } from '../../data/servicesData';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { HiArrowLongRight, HiChevronLeft } from 'react-icons/hi2';
+import { featuredServices, serviceCategories } from '../../data/servicesData';
+import ServiceCategoryCard from '../../components/ui/ServiceCategoryCard';
 
-const featuredCategories = serviceCategories.filter((cat) => cat.id !== 'business');
+const numberBadgeColors = [
+  'bg-[#F36F52]',
+  'bg-[#18866A]',
+  'bg-[#F4B400]',
+  'bg-[#A64DF0]',
+  'bg-[#E63E91]',
+  'bg-[#EF4444]',
+];
 
 export default function Services() {
+  const { categorySlug } = useParams();
+  const category = categorySlug ? serviceCategories.find((item) => item.slug === categorySlug) : null;
+  if (categorySlug && !category) return <Navigate to="/services" replace />;
+
   return (
-    <div className="bg-[#F5F7FB]">
-      {/* Header */}
-      <section className="bg-[#12004A] py-16 px-6">
+    <div className={category ? 'min-h-full bg-[linear-gradient(120deg,#1E3A8A_0%,#1E40AF_55%,#1D4ED8_100%)] text-white' : 'bg-[#F5F7FB]'}>
+      <section className={`${category ? 'bg-transparent' : 'bg-[#12004A]'} px-6 py-16`}>
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Our Services</h1>
-          <p className="text-slate-200 text-lg max-w-2xl mx-auto">
-            Comprehensive solutions across Education, ICT, and Transport departments.
+          {category && (
+            <Link to="/services" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-100 transition hover:text-white">
+              <HiChevronLeft size={18} /> All services
+            </Link>
+          )}
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{category ? category.title : 'Our Services'}</h1>
+          <p className={`${category ? 'text-blue-100' : 'text-slate-200'} mx-auto max-w-2xl text-lg`}>
+            {category
+              ? category.description
+              : 'Explore our complete range of services across Education, ICT, Transport, and Business.'}
           </p>
         </div>
       </section>
 
-      {/* Category Cards */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto space-y-12">
-          {featuredCategories.map((category) => {
-            const CatIcon = category.icon;
-            return (
-              <div
-                key={category.id}
-                id={category.slug}
-                className="scroll-mt-20 rounded-2xl border border-[#E2E8F0] bg-white shadow-sm overflow-hidden"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                  <div className="p-8 flex flex-col justify-center">
-                    <div className="flex items-center gap-4 mb-6">
-                      <div className={`h-14 w-14 rounded-xl ${category.color} text-white grid place-items-center`}>
-                        <CatIcon size={24} />
-                      </div>
-                      <h2 className="text-2xl md:text-3xl font-bold text-[#12004A]">{category.title}</h2>
-                    </div>
-                    <p className="text-[#64748B] leading-relaxed mb-6">{category.description}</p>
-                    <Link
-                      to={category.items[0].path}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#4917ec] px-6 py-3 text-white font-semibold hover:bg-[#4917ec]/90 transition-colors w-fit lowercase"
-                    >
-                      View More <HiArrowLongRight size={20} />
-                    </Link>
-                  </div>
-                  <div className="relative">
-                    <img
-                      src={category.image}
-                      alt={category.title}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.target.src = '/placeholder.svg';
-                      }}
-                    />
-                    <div className={`absolute inset-0 bg-gradient-to-t from-[#12004A]/70 via-transparent to-transparent`}></div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+      <section className={`px-6 ${category ? 'pb-16 pt-2' : 'py-14'}`}>
+        <div className="mx-auto max-w-7xl">
+          {category ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {category.items.map((item, index) => {
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className="group flex min-h-60 flex-col rounded-2xl border border-white/15 bg-white/[0.10] p-6 shadow-sm backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.16] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <span className={`mb-5 grid h-14 w-14 place-items-center rounded-xl text-xl font-extrabold text-white shadow-sm ${numberBadgeColors[index % numberBadgeColors.length]}`}>
+                      {index + 1}
+                    </span>
+                    <h2 className="text-lg font-extrabold leading-snug text-white">{item.name}</h2>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-blue-100">{item.description}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white/90 transition group-hover:text-white">
+                      View service <HiArrowLongRight size={18} className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {featuredServices.map((item) => (
+                <ServiceCategoryCard key={item.id} category={item} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Discover More CTA */}
-      <section className="py-16 px-6 bg-white border-t border-[#E2E8F0]">
+      {!category && <section className="border-t border-[#E2E8F0] bg-white px-6 py-16">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-[#12004A] mb-4">Discover All Services</h2>
           <p className="text-[#64748B] mb-8">
@@ -77,7 +82,7 @@ export default function Services() {
             Discover More <HiArrowLongRight size={20} />
           </Link>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

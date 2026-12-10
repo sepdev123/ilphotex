@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { getStaffPermissionRole, hasFullAdminAccess } from '../../config/staffRoles';
 import {
   HiHome,
   HiDocumentText,
@@ -12,33 +13,41 @@ import {
   HiChatBubbleLeftRight,
   HiBell,
   HiNewspaper,
-  HiShieldCheck,
-  HiShoppingCart,
+  HiAcademicCap,
+  HiPhoto,
+  HiBookOpen,
 } from 'react-icons/hi2';
 
 const menuItems = [
-  { path: '/admin', label: 'Dashboard', icon: HiHome },
-  { path: '/admin/our-market', label: 'Our Market', icon: HiShoppingCart },
-  { path: '/admin/requests', label: 'Service Requests', icon: HiClipboardDocumentList },
-  { path: '/admin/quotations', label: 'Quotations', icon: HiDocumentText },
-  { path: '/admin/customers', label: 'Customers', icon: HiUsers },
-  { path: '/admin/services', label: 'Services & Categories', icon: HiClipboardDocumentList },
+  { path: '/admin', label: 'Dashboard', icon: HiHome, roles: ['customer_support'] },
+  { path: '/admin/requests', label: 'Service Requests', icon: HiClipboardDocumentList, roles: ['customer_support'] },
+  { path: '/admin/quotations', label: 'Quotations', icon: HiDocumentText, roles: ['customer_support'] },
+  { path: '/admin/customers', label: 'Customers', icon: HiUsers, roles: ['customer_support'] },
+  { path: '/admin/services', label: 'Services & Categories', icon: HiClipboardDocumentList, roles: ['marketing', 'developer'] },
   { path: '/admin/orders', label: 'Orders / Projects', icon: HiClipboardDocumentList },
   { path: '/admin/transport', label: 'Transport', icon: HiTruck },
   { path: '/admin/deliveries', label: 'Deliveries', icon: HiTruck },
-  { path: '/admin/finance', label: 'Finance', icon: HiDocumentText },
-  { path: '/admin/messages', label: 'Messages', icon: HiChatBubbleLeftRight },
-  { path: '/admin/notifications', label: 'Notifications', icon: HiBell },
-  { path: '/admin/events-news', label: 'Events & News', icon: HiNewspaper },
+  { path: '/admin/messages', label: 'Messages', icon: HiChatBubbleLeftRight, roles: ['customer_support'] },
+  { path: '/admin/support-requests', label: 'Ubusabe bw\'ubufasha', icon: HiChatBubbleLeftRight, roles: ['customer_support'] },
+  { path: '/admin/notifications', label: 'Notifications', icon: HiBell, superAdminOnly: true },
+  { path: '/admin/events-news', label: 'Events & News', icon: HiNewspaper, roles: ['marketing'] },
   { path: '/admin/reports', label: 'Reports', icon: HiChartBarSquare },
-  { path: '/admin/users', label: 'Users & Roles', icon: HiUsers },
-  { path: '/admin/settings', label: 'Settings', icon: HiCog6Tooth },
-  { path: '/admin/audit-logs', label: 'Audit Logs', icon: HiShieldCheck },
+  { path: '/admin/users', label: 'Users & Roles', icon: HiUsers, superAdminOnly: true },
+  { path: '/admin/academy-applications', label: 'Academy Applications', icon: HiAcademicCap, superAdminOnly: true },
+  { path: '/admin/academy-gallery', label: 'Academy Gallery', icon: HiPhoto, roles: ['marketing'] },
+  { path: '/admin/recent-documents', label: 'Recent Documents', icon: HiBookOpen, superAdminOnly: true },
+  { path: '/admin/settings', label: 'Settings', icon: HiCog6Tooth, roles: ['developer'] },
 ];
 
 export default function Sidebar() {
   const location = useLocation();
   const { logout, user } = useAuth();
+  const hasFullAccess = hasFullAdminAccess(user?.role);
+  const permissionRole = getStaffPermissionRole(user?.role);
+  const visibleItems = menuItems.filter((item) => {
+    if (item.superAdminOnly) return user?.role === 'super_admin';
+    return hasFullAccess || (item.roles ? item.roles.includes(permissionRole) : false);
+  });
 
   const isActive = (path) => {
     if (path === '/admin') return location.pathname === '/admin';
@@ -63,7 +72,7 @@ export default function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 p-3 space-y-1">
-        {menuItems.map((item) => {
+        {visibleItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.path);
           return (

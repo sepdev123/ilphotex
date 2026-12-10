@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HiArrowLongRight, HiBuildingOffice2, HiCalendarDays, HiChevronRight, HiComputerDesktop, HiGlobeAlt, HiNewspaper, HiTag, HiTruck } from 'react-icons/hi2';
 import { FaSchool } from 'react-icons/fa';
-import { serviceCategories } from '../../data/servicesData';
+import { featuredServices } from '../../data/servicesData';
+import ServiceCategoryCard from '../../components/ui/ServiceCategoryCard';
 import api from '../../utils/api';
 
-const apiRoot = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001/api').replace(/\/api\/?$/, '');
+import { API_ROOT } from '../../config/environment';
+
+const apiRoot = API_ROOT;
 const mediaUrl = (value) => value ? (value.startsWith('http') ? value : `${apiRoot}${value}`) : '';
 const formatDate = (value) => value ? new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value)) : '';
 
@@ -13,8 +16,8 @@ const slides = [
   { image: '/sepa.jpg', eyebrow: 'ILPHOTEX LTD', title: 'Innovate • Connect •', highlight: 'Grow.', copy: 'Quality services, reliable solutions, and professional support for Education, ICT, Transport, and Business.' },
   { image: '/forever.jpg', eyebrow: 'EDUCATION SERVICES', title: 'Empowering Schools with', highlight: 'Practical Digital Solutions', copy: 'Modern tools, training, supplies, and support that help institutions work smarter every day.' },
   { image: '/iphotex2.png', eyebrow: 'ICT DEPARTMENT', title: 'Technology That Helps', highlight: 'Your Ideas Move Forward', copy: 'From websites and systems to networking and support, we build technology around your goals.' },
-  { image: '/ilphotex3_files/LTGS_One_Stop_Center_Stand.jpeg', eyebrow: 'TRANSPORT SERVICES', title: 'Reliable Movement for', highlight: 'People and Business', copy: 'Dependable transport, logistics, delivery, and hire services for every journey.' },
-  { image: '/ilphotex3_files/LTGS_Agents.jpeg', eyebrow: 'BUSINESS SERVICES', title: 'Grow with a Partner', highlight: 'Built for Your Business', copy: 'Branding, marketing, consultancy, and digital support that turns ambition into progress.' },
+  { image: '/home-slide-4.jpg', eyebrow: 'PROFESSIONAL TRAINING', title: 'Building Skills That', highlight: 'Drive Real Progress', copy: 'Practical learning, professional facilitation, and hands-on support for people and organizations.' },
+  { image: '/home-slide-5.jpg', eyebrow: 'BUSINESS COLLABORATION', title: 'Working Together to', highlight: 'Create Lasting Impact', copy: 'Strategic planning, expert guidance, and collaborative solutions tailored to your goals.' },
 ];
 
 const departments = [
@@ -74,7 +77,7 @@ function LatestNews() {
                     {post.reference_code && <span className="inline-flex min-w-0 items-center gap-1"><HiTag size={16} className="shrink-0" /><span className="truncate">{post.reference_code}</span></span>}
                   </div>
                   <p className="mt-5 line-clamp-3 min-h-24 text-base leading-8 text-[#5A6E8C]">{post.excerpt}</p>
-                  <Link to={`/events-news/${post.id}`} className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl bg-[#1554A6] px-6 py-3.5 text-sm font-black text-white transition hover:bg-[#0D47A1]">
+                  <Link to={`/our-update/${post.id}`} className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl bg-[#1554A6] px-6 py-3.5 text-sm font-black text-white transition hover:bg-[#0D47A1]">
                     Read News <HiArrowLongRight size={18} />
                   </Link>
                 </div>
@@ -86,7 +89,7 @@ function LatestNews() {
         )}
 
         <div className="mt-8 text-center">
-          <Link to="/events-news" className="inline-flex items-center gap-2 font-bold text-[#1554A6] hover:text-[#0D47A1]">
+          <Link to="/our-update" className="inline-flex items-center gap-2 font-bold text-[#1554A6] hover:text-[#0D47A1]">
             View all news <HiArrowLongRight size={18} />
           </Link>
         </div>
@@ -183,42 +186,10 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="space-y-12">
-            {serviceCategories.map((category) => {
-              const CategoryIcon = category.icon;
-              return (
-                <div key={category.id} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
-                  <div className="grid grid-cols-1 lg:grid-cols-2">
-                    <div className="flex flex-col justify-center p-8 md:p-12">
-                      <div className="mb-6 flex items-center gap-4">
-                        <div className={`grid h-14 w-14 place-items-center rounded-xl ${category.color} text-white`}>
-                          <CategoryIcon size={24} />
-                        </div>
-                        <h3 className="text-2xl font-bold text-[#12004A] md:text-3xl">{category.title}</h3>
-                      </div>
-                      <p className="mb-6 leading-relaxed text-[#64748B]">{category.description}</p>
-                      <Link
-                        to={category.items[0].path}
-                        className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#4917ec] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#4917ec]/90"
-                      >
-                        View More <HiArrowLongRight size={20} />
-                      </Link>
-                    </div>
-                    <div className="relative min-h-[280px] lg:min-h-[360px]">
-                      <img
-                        src={category.image}
-                        alt={category.title}
-                        className="absolute inset-0 h-full w-full object-cover"
-                        onError={(event) => {
-                          event.currentTarget.src = '/placeholder.svg';
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#12004A]/70 via-transparent to-transparent" />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((category) => (
+              <ServiceCategoryCard key={category.id} category={category} />
+            ))}
           </div>
         </div>
       </section>

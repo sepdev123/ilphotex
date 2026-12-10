@@ -8,6 +8,19 @@ const reports = [
 ];
 
 export default function Reports() {
+  const downloadReport = (report) => {
+    const csv = [
+      ['Report', 'Description', 'Date', 'Status'],
+      [report.title, report.description, report.date, report.status],
+    ].map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `${report.title.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.csv`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="p-6 lg:p-8">
       <div className="mb-8">
@@ -22,7 +35,7 @@ export default function Reports() {
             <p className="text-[#64748B] text-sm mb-4">{report.description}</p>
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#64748B] bg-[#F5F7FB] px-3 py-1 rounded-full">{report.date}</span>
-              <button className="flex items-center gap-2 text-sm font-medium text-[#0879C9] hover:underline">
+              <button type="button" onClick={() => downloadReport(report)} className="flex items-center gap-2 text-sm font-medium text-[#0879C9] hover:underline">
                 <HiArrowDownTray size={18} /> Download
               </button>
             </div>

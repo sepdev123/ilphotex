@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { HiCamera, HiCheckCircle, HiEye, HiEyeSlash, HiLockClosed, HiShieldCheck, HiUserCircle } from 'react-icons/hi2';
 import api from '../../utils/api';
 
-const apiRoot = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001/api').replace(/\/api\/?$/, '');
+import { API_ROOT } from '../../config/environment';
+
+const apiRoot = API_ROOT;
 const mediaUrl = (value) => value ? (value.startsWith('http') ? value : `${apiRoot}${value}`) : '';
 const emptyPassword = { currentPassword: '', newPassword: '', confirmPassword: '' };
 

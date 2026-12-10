@@ -133,4 +133,128 @@
   .action:hover {
     background: #12004A;
   }
+
+  .metric-card {
+    display: flex;
+    min-width: 0;
+    min-height: 132px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(16, 43, 78, 0.16);
+  }
+
+  .metric-card--navy {
+    background: linear-gradient(135deg, #102B4E, #173A9B);
+  }
+
+  .metric-card--blue {
+    background: linear-gradient(135deg, #0879C9, #1554A6);
+  }
+
+  .metric-card--green {
+    background: linear-gradient(135deg, #16834A, #16A34A);
+  }
+
+  .metric-card--amber {
+    background: linear-gradient(135deg, #F0A202, #D97706);
+  }
+
+  .metric-card--red {
+    background: linear-gradient(135deg, #DC2626, #BE123C);
+  }
+
+  .metric-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .metric-card__label {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .metric-card__icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+
+  .metric-card__value {
+    overflow-wrap: anywhere;
+    color: #FFFFFF;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .metric-card__detail {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .admin-layout table,
+  .customer-data-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+
+  .admin-layout table thead,
+  .customer-data-table thead {
+    background-color: #173A9B;
+    color: #FFFFFF;
+  }
+
+  .admin-layout table th,
+  .customer-data-table th {
+    padding: 0.8rem 1rem;
+    color: #FFFFFF;
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .admin-layout table td,
+  .customer-data-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #E5ECF5;
+    vertical-align: middle;
+  }
+
+  .admin-layout table tbody tr,
+  .customer-data-table tbody tr {
+    transition: background-color 140ms ease;
+  }
+
+  .admin-layout table tbody tr:hover,
+  .customer-data-table tbody tr:hover {
+    background-color: #F3F8FC;
+  }
+
+  .admin-layout table tbody tr:last-child td,
+  .customer-data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
 }

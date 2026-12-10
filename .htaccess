@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve legacy news media from the PHP upload router.
+RewriteRule ^uploads/news-events/ api/router.php [QSA,L]
+
+# Let the PHP API's own rewrite rules handle API requests.
+RewriteRule ^api(?:/|$) - [L]
+
+# Serve existing assets and directories as-is; route client-side paths to React.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+
+<Files "database.sql">
+  Require all denied
+</Files>
