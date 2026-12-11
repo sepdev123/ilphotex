@@ -55,8 +55,7 @@ export default function Login() {
     return (
         <div className="min-h-screen bg-[#F1F5FB] text-[#102341]">
             <AuthHeader active="login" />
-            <section className="relative overflow-hidden bg-[linear-gradient(120deg,#15252B,#0D2F65_58%,#0D47A1)] px-6 pb-36 pt-12 text-center text-white">
-                <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]" />
+            <section className="relative overflow-hidden bg-[#0284C7] px-6 pb-36 pt-12 text-center text-white">
                 <div className="relative z-10 mx-auto max-w-3xl">
                     <img src="/logo.jpg" alt="ILPHOTEX LTD Logo" className="mx-auto mb-6 h-20 w-auto max-w-[230px] object-contain" />
                     <h1 className="text-4xl font-extrabold md:text-5xl">Welcome Back</h1>

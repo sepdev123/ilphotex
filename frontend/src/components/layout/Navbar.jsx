@@ -10,11 +10,8 @@ import {
   HiAcademicCap,
   HiInformationCircle,
   HiChatBubbleLeft,
-  HiEnvelope,
   HiNewspaper,
   HiLockClosed,
-  HiPaperAirplane,
-  HiLifebuoy,
   HiUserPlus,
 } from 'react-icons/hi2';
 import { serviceCategories } from '../../data/servicesData';
@@ -41,7 +38,6 @@ const IconBox = ({ icon: Icon, size = 18, active = false }) => (
 
 function DesktopNav({ isActive }) {
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const location = useLocation();
   const { t } = useLanguage();
@@ -129,45 +125,6 @@ function DesktopNav({ isActive }) {
               {aboutOpen && <div className="absolute left-0 top-full z-40 mt-2 w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-2xl ring-1 ring-black/5">
                 <Link to="/about" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiInformationCircle size={18} /></span><span><span className="block">About Us</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">Our story and values</span></span></Link>
               </div>}
-            </div>
-          );
-        }
-        if (item.path === '/contact') {
-          return (
-            <div
-              key={item.path}
-              className="relative"
-              onMouseEnter={() => setContactOpen(true)}
-              onMouseLeave={() => setContactOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setContactOpen((open) => !open)}
-                aria-expanded={contactOpen}
-                className={`flex items-center gap-1.5 rounded-xl border-2 px-2 py-1.5 text-[13px] font-semibold transition-colors ${isActive(item.path) || contactOpen
-                  ? 'border-[#172033] bg-[#F1F5FB] text-[#1554A6]'
-                  : 'border-transparent text-[#172033] hover:border-[#CBD5E1] hover:bg-[#0879C9]/5 hover:text-[#173A9B]'
-                  }`}
-              >
-                  <IconBox icon={Icon} active={isActive(item.path) || contactOpen} />
-                  Contact Us
-              </button>
-              {contactOpen && (
-                <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-2xl ring-1 ring-black/5">
-                  <Link to="/portal" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiLifebuoy size={18} /></span>
-                    <span><span className="block">Support Portal</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">Access customer support</span></span>
-                  </Link>
-                  <Link to="/contact#contact-form" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiPaperAirplane size={18} /></span>
-                    <span><span className="block">Send Your Letter</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">Write to the ILPHOTEX team</span></span>
-                  </Link>
-                  <a href="mailto:ilphotechltd@gmail.com" className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#172033] transition hover:bg-[#F1F5FB] hover:text-[#1554A6]">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E8F1FC] text-[#1554A6]"><HiEnvelope size={18} /></span>
-                    <span><span className="block">Staff Webmail</span><span className="mt-0.5 block text-xs font-normal text-[#64748B]">ilphotechltd@gmail.com</span></span>
-                  </a>
-                </div>
-              )}
             </div>
           );
         }
@@ -266,7 +223,6 @@ function MobileToggle({ mobileOpen, setMobileOpen }) {
 
 function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }) {
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const location = useLocation();
@@ -282,20 +238,6 @@ function MobileNav({ isActive, isAuthenticated, isAdmin, logout, setMobileOpen }
             <div key={item.path}>
               <button type="button" onClick={() => setAboutOpen((open) => !open)} aria-expanded={aboutOpen} className="flex w-full items-center py-2 text-sm font-medium text-[#172033]"><span className="flex items-center gap-3"><IconBox icon={Icon} size={16} active={isActive(item.path) || aboutOpen} />About Us</span></button>
               {aboutOpen && <div className="mt-1 space-y-1 rounded-xl bg-[#F5F7FB] p-2 pl-4"><Link to="/about" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiInformationCircle className="text-[#1554A6]" size={17} />About Us</Link></div>}
-            </div>
-          );
-        }
-        if (item.path === '/contact') {
-          return (
-            <div key={item.path}>
-              <button type="button" onClick={() => setContactOpen((open) => !open)} aria-expanded={contactOpen} className="flex w-full items-center justify-between py-2 text-sm font-medium text-[#172033]">
-                <span className="flex items-center gap-3"><IconBox icon={Icon} size={16} active={isActive(item.path) || contactOpen} />Contact Us</span>
-              </button>
-              {contactOpen && <div className="mt-1 space-y-1 rounded-xl bg-[#F5F7FB] p-2 pl-4">
-                <Link to="/portal" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiLifebuoy className="text-[#1554A6]" size={17} />Support Portal</Link>
-                <Link to="/contact#contact-form" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiPaperAirplane className="text-[#1554A6]" size={17} />Send Your Letter</Link>
-                <a href="mailto:ilphotechltd@gmail.com" onClick={close} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#172033]"><HiEnvelope className="text-[#1554A6]" size={17} />Staff Webmail</a>
-              </div>}
             </div>
           );
         }
@@ -406,7 +348,6 @@ export default function Navbar() {
           />
           <MobileToggle mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
         </nav>
-        <div className="h-1 w-full bg-[linear-gradient(90deg,#00A1DE_0%,#00A1DE_33.33%,#FAD201_33.33%,#FAD201_66.66%,#20603D_66.66%,#20603D_100%)]" />
         {mobileOpen && (
           <MobileNav
             isActive={isActive}

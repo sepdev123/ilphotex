@@ -95,7 +95,7 @@ export default function Register() {
     return (
         <div className="min-h-screen bg-[#F1F5FB] text-[#102341]">
             <AuthHeader active="register" />
-            <section className="relative overflow-hidden bg-[linear-gradient(120deg,#15252B,#0D2F65_58%,#0D47A1)] px-6 pb-32 pt-10 text-center text-white">
+            <section className="relative overflow-hidden bg-[#0284C7] px-6 pb-32 pt-10 text-center text-white">
                 <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]" />
                 <div className="relative z-10 mx-auto max-w-3xl"><img src="/logo.jpg" alt="ILPHOTEX LTD Logo" className="mx-auto mb-5 h-16 w-auto max-w-[210px] object-contain" /><h1 className="text-4xl font-extrabold">Join ILPHOTEX</h1><p className="mx-auto mt-3 max-w-2xl text-blue-100">Create your account to manage service requests and quotations.</p></div>
             </section>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HiArrowLeft, HiChevronDown, HiGlobeAlt, HiLockClosed, HiQuestionMarkCircle, HiUserPlus } from 'react-icons/hi2';
+import { HiArrowLeft, HiChevronDown, HiGlobeAlt, HiLockClosed, HiUserPlus } from 'react-icons/hi2';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function AuthHeader({ active = 'login' }) {
@@ -25,10 +25,8 @@ export default function AuthHeader({ active = 'login' }) {
                     <Link to="/" className="hidden items-center gap-1.5 text-sm font-bold text-[#1554A6] hover:text-[#0D47A1] sm:inline-flex"><HiArrowLeft size={17} /> {t('backHome')}</Link>
                     <Link to="/login" className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold transition-colors sm:px-4 ${active === 'login' ? 'bg-[#155CBD] text-white shadow-md shadow-blue-200' : 'text-[#1554A6] hover:bg-[#E8F1FC]'}`}><HiLockClosed size={17} /> <span className="hidden sm:inline">{t('signIn')}</span><span className="sm:hidden">{t('login')}</span></Link>
                     <Link to="/register" className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold transition-colors sm:px-4 ${active === 'register' ? 'bg-[#155CBD] text-white shadow-md shadow-blue-200' : 'text-[#1554A6] hover:bg-[#E8F1FC]'}`}><HiUserPlus size={17} /> <span>{t('register')}</span></Link>
-                    <a href="tel:3420" className="inline-flex items-center gap-1.5 rounded-lg bg-[#155CBD] px-3 py-2 text-sm font-bold text-white shadow-md shadow-blue-200 transition hover:bg-[#0D47A1] sm:px-4"><HiQuestionMarkCircle size={17} /> <span className="hidden sm:inline">{t('support')}</span><span className="sm:hidden">?</span></a>
                 </div>
             </div>
-            <div className="h-1 bg-[linear-gradient(90deg,#00A1DE_0%,#00A1DE_33.33%,#FAD201_33.33%,#FAD201_66.66%,#20603D_66.66%,#20603D_100%)]" />
             <div className="border-b border-[#E2E8F0] px-5 py-2 sm:hidden"><Link to="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1554A6]"><HiArrowLeft size={14} /> {t('backHome')}</Link></div>
         </header>
     );

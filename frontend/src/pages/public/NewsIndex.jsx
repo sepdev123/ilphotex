@@ -3,13 +3,9 @@ import { Link } from 'react-router-dom';
 import {
     HiArrowLongRight,
     HiCalendarDays,
-    HiChevronDown,
     HiFire,
     HiMagnifyingGlass,
-    HiNewspaper,
-    HiPhoto,
     HiTag,
-    HiVideoCamera,
     HiXMark,
 } from 'react-icons/hi2';
 import api from '../../utils/api';
@@ -24,11 +20,6 @@ const formatDate = (value) => value
 
 const emptyFilters = {
     query: '',
-    type: 'All',
-    reference: '',
-    from: '',
-    to: '',
-    sort: 'newest',
 };
 
 function StoryCard({ post, compact = false }) {
@@ -81,45 +72,20 @@ export default function NewsIndex() {
             .finally(() => setLoading(false));
     }, [pagination.page]);
 
-    const types = useMemo(() => ['All', ...new Set(posts.map((post) => post.type))], [posts]);
     const latestStories = useMemo(() => [...posts]
         .sort((left, right) => new Date(right.published_at) - new Date(left.published_at))
         .slice(0, 5), [posts]);
     const visiblePosts = useMemo(() => {
         const query = activeFilters.query.trim().toLowerCase();
-        const reference = activeFilters.reference.trim().toLowerCase();
-        const from = activeFilters.from;
-        const to = activeFilters.to;
 
         return posts.filter((post) => {
             const searchable = [post.title, post.excerpt, post.body, post.reference_code]
                 .filter(Boolean)
                 .join(' ')
                 .toLowerCase();
-            const publishedDate = String(post.published_at || '').slice(0, 10);
-            return (!query || searchable.includes(query))
-                && (activeFilters.type === 'All' || post.type === activeFilters.type)
-                && (!reference || String(post.reference_code || '').toLowerCase().includes(reference))
-                && (!from || publishedDate >= from)
-                && (!to || publishedDate <= to);
-        }).sort((left, right) => {
-            if (activeFilters.sort === 'oldest') return new Date(left.published_at) - new Date(right.published_at);
-            if (activeFilters.sort === 'title') return left.title.localeCompare(right.title);
-            return new Date(right.published_at) - new Date(left.published_at);
-        });
+            return !query || searchable.includes(query);
+        }).sort((left, right) => new Date(right.published_at) - new Date(left.published_at));
     }, [posts, activeFilters]);
-
-    const startOfWeek = new Date();
-    startOfWeek.setHours(0, 0, 0, 0);
-    startOfWeek.setDate(startOfWeek.getDate() - ((startOfWeek.getDay() + 6) % 7));
-    const thisWeekCount = posts.filter((post) => new Date(post.published_at) >= startOfWeek).length;
-    const stats = [
-        { label: 'Published', value: pagination.total, icon: HiNewspaper },
-        { label: 'Categories', value: Math.max(0, types.length - 1), icon: HiTag },
-        { label: 'Photo stories', value: posts.filter((post) => post.primary_photo).length, icon: HiPhoto },
-        { label: 'Video stories', value: posts.filter((post) => post.video_path).length, icon: HiVideoCamera },
-        { label: 'This week', value: thisWeekCount, icon: HiCalendarDays },
-    ];
 
     const updateFilter = (key, value) => setDraftFilters((current) => ({ ...current, [key]: value }));
     const clearFilters = () => {
@@ -129,81 +95,36 @@ export default function NewsIndex() {
 
     return (
         <div className="min-h-screen bg-[#F4F7FB] text-[#172033]">
-            <section className="bg-[linear-gradient(112deg,#111D2D_0%,#12345A_58%,#0B4F7A_100%)] px-4 pb-14 pt-10 text-white sm:px-6 sm:pb-16 lg:px-8">
+            <section className="bg-[#0284C7] px-4 pb-14 pt-10 text-white sm:px-6 sm:pb-16 lg:px-8">
                 <div className="mx-auto max-w-7xl">
                     <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-white/60">
                         <Link to="/" className="transition hover:text-white">Home</Link>
                         <span aria-hidden="true">›</span>
                         <span className="text-[#FACC15]">Our Update</span>
                     </nav>
-                    <div className="mt-8 max-w-3xl">
+                    <div className="mx-auto mt-8 max-w-3xl text-center">
                         <p className="text-[10px] font-black uppercase tracking-[.24em] text-[#68C7E9]">ILPHOTEX updates</p>
                         <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">Our Update</h1>
-                        <p className="mt-4 max-w-2xl text-sm leading-7 text-blue-100/80 sm:text-base">News, events and practical updates from across the ILPHOTEX community.</p>
                     </div>
                 </div>
             </section>
 
-            <main className="mx-auto -mt-7 max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-                <section aria-label="News statistics" className="grid grid-cols-2 overflow-hidden rounded-xl border border-[#E5ECF5] bg-white shadow-[0_14px_38px_rgba(16,43,78,.10)] sm:grid-cols-3 lg:grid-cols-5">
-                    {stats.map(({ label, value, icon: Icon }, index) => (
-                        <div key={label} className={`flex min-h-24 items-center justify-center gap-3 px-3 py-4 ${index < stats.length - 1 ? 'border-b border-[#E5ECF5] sm:border-r lg:border-b-0' : ''}`}>
-                            <Icon className="hidden text-[#1769AA] sm:block" size={21} />
-                            <div className="text-center sm:text-left">
-                                <p className="text-2xl font-black leading-none text-[#1554A6]">{loading ? '–' : value.toLocaleString()}</p>
-                                <p className="mt-1.5 text-[9px] font-black uppercase tracking-[.12em] text-[#91A3BE]">{label}</p>
-                            </div>
-                        </div>
-                    ))}
-                </section>
-
+            <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
                 <section aria-labelledby="find-news" className="mt-7 overflow-hidden rounded-xl border border-[#E3EAF3] bg-white shadow-[0_8px_24px_rgba(16,43,78,.06)]">
                     <div className="h-1 bg-[linear-gradient(90deg,#14A6D8,#B5C52A,#287448)]" />
                     <div className="p-5 sm:p-6">
                         <h2 id="find-news" className="flex items-center gap-2 text-sm font-black text-[#1B2E4B]"><HiMagnifyingGlass className="text-[#1554A6]" size={18} />Find News</h2>
-                        <form onSubmit={(event) => { event.preventDefault(); setActiveFilters(draftFilters); }} className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-12">
-                            <label className="xl:col-span-4">
+                        <form onSubmit={(event) => { event.preventDefault(); setActiveFilters(draftFilters); }} className="mt-4 flex flex-col gap-3 sm:flex-row">
+                            <label className="min-w-0 flex-1">
                                 <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">Search</span>
                                 <span className="relative mt-1.5 block">
-                                    <input value={draftFilters.query} onChange={(event) => updateFilter('query', event.target.value)} placeholder="Title, content, reference..." className="h-11 w-full rounded-lg border border-[#D6E1EF] bg-white px-3 pr-10 text-sm outline-none transition focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/10" />
+                                    <input value={draftFilters.query} onChange={(event) => updateFilter('query', event.target.value)} placeholder="Search news..." className="h-11 w-full rounded-lg border border-[#D6E1EF] bg-white px-3 pr-10 text-sm outline-none transition focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/10" />
                                     <HiMagnifyingGlass className="absolute right-3 top-3 text-[#91A3BE]" size={18} />
                                 </span>
                             </label>
-                            <label className="xl:col-span-2">
-                                <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">Category</span>
-                                <span className="relative mt-1.5 block">
-                                    <select value={draftFilters.type} onChange={(event) => updateFilter('type', event.target.value)} className="h-11 w-full appearance-none rounded-lg border border-[#D6E1EF] bg-white px-3 pr-9 text-sm outline-none focus:border-[#1769AA]">
-                                        {types.map((type) => <option key={type} value={type}>{type === 'All' ? 'All categories' : type}</option>)}
-                                    </select>
-                                    <HiChevronDown className="pointer-events-none absolute right-3 top-3 text-[#8295B1]" size={17} />
-                                </span>
-                            </label>
-                            <label className="xl:col-span-2">
-                                <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">Reference</span>
-                                <input value={draftFilters.reference} onChange={(event) => updateFilter('reference', event.target.value)} placeholder="e.g. LTGS/NW" className="mt-1.5 h-11 w-full rounded-lg border border-[#D6E1EF] px-3 text-sm outline-none focus:border-[#1769AA]" />
-                            </label>
-                            <label className="xl:col-span-2">
-                                <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">From</span>
-                                <input type="date" value={draftFilters.from} onChange={(event) => updateFilter('from', event.target.value)} className="mt-1.5 h-11 w-full min-w-0 rounded-lg border border-[#D6E1EF] px-2 text-sm outline-none focus:border-[#1769AA]" />
-                            </label>
-                            <label className="xl:col-span-2">
-                                <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">To</span>
-                                <input type="date" value={draftFilters.to} onChange={(event) => updateFilter('to', event.target.value)} className="mt-1.5 h-11 w-full min-w-0 rounded-lg border border-[#D6E1EF] px-2 text-sm outline-none focus:border-[#1769AA]" />
-                            </label>
-                            <label className="xl:col-span-2">
-                                <span className="text-[10px] font-black uppercase tracking-wide text-[#243753]">Sort by</span>
-                                <span className="relative mt-1.5 block">
-                                    <select value={draftFilters.sort} onChange={(event) => updateFilter('sort', event.target.value)} className="h-11 w-full appearance-none rounded-lg border border-[#D6E1EF] bg-white px-3 pr-9 text-sm outline-none focus:border-[#1769AA]">
-                                        <option value="newest">Most recent</option>
-                                        <option value="oldest">Oldest first</option>
-                                        <option value="title">Title A–Z</option>
-                                    </select>
-                                    <HiChevronDown className="pointer-events-none absolute right-3 top-3 text-[#8295B1]" size={17} />
-                                </span>
-                            </label>
-                            <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-2">
-                                <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#1554A6] px-4 text-sm font-black text-white transition hover:bg-[#0D4389]"><HiMagnifyingGlass size={17} />Search</button>
-                                <button type="button" onClick={clearFilters} title="Clear filters" aria-label="Clear filters" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-[#D6E1EF] text-[#526782] transition hover:bg-[#F4F7FB]"><HiXMark size={18} /></button>
+                            <div className="flex items-end gap-2">
+                                <button type="submit" className="inline-flex h-11 min-w-32 items-center justify-center gap-2 rounded-lg bg-[#1554A6] px-4 text-sm font-black text-white transition hover:bg-[#0D4389]"><HiMagnifyingGlass size={17} />Search</button>
+                                <button type="button" onClick={clearFilters} title="Clear search" aria-label="Clear search" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-[#D6E1EF] text-[#526782] transition hover:bg-[#F4F7FB]"><HiXMark size={18} /></button>
                             </div>
                         </form>
                     </div>
@@ -240,8 +161,8 @@ export default function NewsIndex() {
                         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{visiblePosts.map((post) => <StoryCard key={post.id} post={post} />)}</div>
                     ) : (
                         <div className="rounded-xl border border-dashed border-[#C9D7E8] bg-white p-10 text-center">
-                            <p className="font-bold text-[#243753]">No stories match those filters.</p>
-                            <button type="button" onClick={clearFilters} className="mt-3 text-sm font-black text-[#1554A6] hover:underline">Clear filters</button>
+                            <p className="font-bold text-[#243753]">No stories match your search.</p>
+                            <button type="button" onClick={clearFilters} className="mt-3 text-sm font-black text-[#1554A6] hover:underline">Clear search</button>
                         </div>
                     )}
                     {pagination.pages > 1 && (
@@ -253,14 +174,6 @@ export default function NewsIndex() {
                     )}
                 </section>
 
-                <section className="mt-12 flex flex-col gap-5 rounded-xl bg-[#102B4E] p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-                    <div>
-                        <p className="text-[10px] font-black uppercase tracking-[.2em] text-[#68C7E9]">Stay connected</p>
-                        <h2 className="mt-2 text-xl font-black">Have a story or event to share?</h2>
-                        <p className="mt-2 text-sm text-blue-100/80">Contact our team to discuss a project, event or partnership.</p>
-                    </div>
-                    <Link to="/contact" className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-black text-[#1554A6] transition hover:bg-blue-50">Contact us <HiArrowLongRight size={17} /></Link>
-                </section>
             </main>
         </div>
     );

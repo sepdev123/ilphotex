@@ -5,13 +5,14 @@ import { HiArrowTopRightOnSquare, HiGlobeAlt } from 'react-icons/hi2';
 const projects = [
   {
     category: 'E-commerce',
-    title: 'Nyereka Tech Electronics Shop',
+    title: 'ILPHOTEX Shop',
     description:
-      'An online electronics and IoT shop with product categories, search, featured deals, a shopping cart, and Kigali delivery information.',
-    technologies: ['Electronics', 'IoT Products', 'Online Catalog', 'Shopping Cart'],
-    image: '/our-work/nyereka-tech.png',
-    imageAlt: 'Nyereka Tech online electronics shop with product categories and featured products',
-    url: 'https://www.nyerekatech.com/en',
+      'An online shop for a wide range of products, with a special focus on clothing and uniforms for schools, work, and other needs.',
+    technologies: ['All Product Categories', 'Clothing & Apparel', 'School & Work Uniforms', 'Online Shopping'],
+    image: '/our-work/ilphotex-shop.png',
+    imageAlt: 'ILPHOTEX Shop online store showing clothing and uniforms',
+    imageFit: 'contain',
+    url: 'https://inoni.rw',
   },
   {
     category: 'Food Delivery',
@@ -96,7 +97,7 @@ export default function OurWork() {
                 <img
                   src={project.image}
                   alt={project.imageAlt}
-                  className="absolute inset-0 h-full w-full object-cover object-center transition duration-500 hover:scale-[1.02]"
+                  className={`absolute inset-0 h-full w-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'} object-center transition duration-500 hover:scale-[1.02]`}
                   loading={index < 2 ? 'eager' : 'lazy'}
                 />
                 <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-red-950/15">

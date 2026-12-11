@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HiArrowLongRight, HiBuildingOffice2, HiCalendarDays, HiChevronRight, HiComputerDesktop, HiGlobeAlt, HiNewspaper, HiTag, HiTruck } from 'react-icons/hi2';
+import { HiAcademicCap, HiArrowLongRight, HiBuildingOffice2, HiCalendarDays, HiChevronRight, HiComputerDesktop, HiTag, HiTruck } from 'react-icons/hi2';
 import { FaSchool } from 'react-icons/fa';
 import { featuredServices } from '../../data/servicesData';
 import ServiceCategoryCard from '../../components/ui/ServiceCategoryCard';
@@ -48,12 +48,11 @@ function LatestNews() {
   return (
     <section className="bg-[#F5F7FB] px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 rounded-b-[24px] rounded-t-[4px] bg-[linear-gradient(110deg,#0B1424,#1A2B4D)] px-6 py-6 text-white shadow-lg sm:px-10">
+        <div className="mb-10 rounded-b-[24px] rounded-t-[4px] bg-[linear-gradient(110deg,#0879C9,#1554A6)] px-6 py-6 text-white shadow-lg sm:px-10">
           <h2 className="flex items-center gap-3 text-2xl font-black sm:text-3xl">
-            <HiNewspaper className="shrink-0 text-[#FACC15]" size={30} />
-            <span>Latest News &amp; Updates</span>
+            <img src="/logo.jpg" alt="ILPHOTEX LTD logo" className="h-8 w-8 shrink-0 rounded object-contain" />
+            <span>Our Update News</span>
           </h2>
-          <p className="mt-2 text-sm text-slate-300 sm:text-base">Fresh stories, project milestones and announcements from ILPHOTEX LTD</p>
         </div>
 
         {loading ? (
@@ -143,14 +142,14 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,30,70,.92),rgba(13,71,161,.78),rgba(6,30,65,.7))]" />
         <div className="relative z-10 mx-auto flex min-h-[620px] max-w-5xl flex-col items-center justify-center px-6 pb-28 pt-20 text-center text-white">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide backdrop-blur-sm"><HiBuildingOffice2 className="text-[#FAD201]" /> {slide.eyebrow}</span>
-          <h1 className="max-w-4xl text-3xl font-extrabold leading-tight md:text-5xl">{slide.title}<br /><span className="text-[#FAD201]">{slide.highlight}</span></h1>
+          <h1 className="max-w-4xl text-3xl font-extrabold leading-tight md:text-5xl">{slide.title}<br /><span className="text-[#7DD3FC]">{slide.highlight}</span></h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-slate-100 md:text-xl">{slide.copy}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link to="/services" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FAD201] px-6 py-3 text-sm font-bold text-[#102341] shadow-lg shadow-black/20 transition hover:bg-[#ffd932]">Explore Services <HiArrowLongRight size={18} /></Link>
-            <Link to="/contact" className="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-white/50 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20">Send a Message <HiGlobeAlt size={17} /></Link>
+            <Link to="/services" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0879C9] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-black/20 transition hover:bg-[#0D47A1]">Explore Services <HiArrowLongRight size={18} /></Link>
+            <Link to="/academy/apply" className="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#0879C9] bg-[#0879C9] px-6 py-3 text-sm font-bold text-white transition hover:border-[#0D47A1] hover:bg-[#0D47A1]">Join Academy <HiAcademicCap size={17} /></Link>
           </div>
           <div className="mt-16 flex items-center gap-2" aria-label="Hero slides">
-            {slides.map((item, index) => <button key={item.image} type="button" aria-label={`Show slide ${index + 1}`} onClick={() => setActiveSlide(index)} className={`h-1.5 rounded-full transition-all ${index === activeSlide ? 'w-12 bg-[#FAD201]' : 'w-8 bg-white/40 hover:bg-white/70'}`} />)}
+            {slides.map((item, index) => <button key={item.image} type="button" aria-label={`Show slide ${index + 1}`} onClick={() => setActiveSlide(index)} className={`h-1.5 rounded-full transition-all ${index === activeSlide ? 'w-12 bg-[#7DD3FC]' : 'w-8 bg-white/40 hover:bg-white/70'}`} />)}
           </div>
         </div>
         <div className="absolute right-2 top-24 z-20 hidden lg:block xl:right-4">

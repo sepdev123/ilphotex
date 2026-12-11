@@ -53,7 +53,7 @@ export const serviceCategories = [
     slug: 'education',
     icon: FaSchool,
     color: 'bg-[#173A9B]',
-    image: '/sepa.jpg',
+    image: '/education-services.png',
     description:
       'Comprehensive education solutions covering school uniforms, books and supplies, printing services, school branding, websites, management systems, teacher training, and computer supplies.',
     items: [
@@ -74,7 +74,7 @@ export const serviceCategories = [
     slug: 'transport',
     icon: FaTruck,
     color: 'bg-[#2563EB]',
-    image: '/our-work/vuba-delivery.png',
+    image: '/transport-services.jpg',
     description:
       'Reliable transport solutions including school transport, car and bus hire, delivery services, event transport, tours and travel, and comprehensive logistics support.',
     items: [
