@@ -3,7 +3,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import ClientTestimonials from './ClientTestimonials';
 import RecentDocuments from './RecentDocuments';
-import OurPartners from './OurPartners';
+import OurProducts from './OurProducts';
 
 export default function PublicLayout() {
   return (
@@ -14,7 +14,7 @@ export default function PublicLayout() {
       </main>
       <ClientTestimonials />
       <RecentDocuments />
-      <OurPartners />
+      <OurProducts />
       <Footer />
     </div>
   );
